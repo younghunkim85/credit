@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreditBrief — 신용평가 모닝 브리핑 & 출근길 오디오</title>
+    <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CreditBrief" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: #f4f6f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      transform-origin: bottom;
+      transform: scaleY(0.3);
+    }
+    .playing .eq-bar {
+      animation: eqBar 0.9s ease-in-out infinite;
+    }
+    .playing .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .playing .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .playing .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+    .card-active-audio {
+      border-color: #0284c7 !important;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.22);
+      background-color: #f0f9ff !important;
+    }
+  </style>
+</head>
+<body class="pb-32">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h4l3-8 4 16 3-8h4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">CreditBrief</h1>
+            <span class="hidden sm:inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 whitespace-nowrap">PWA 앱</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">자동차 · 2차전지 · 유통 · 롯데그룹 신용평가 모니터링</p>
+        </div>
+      </div>
+
+      <!-- Main View Switcher -->
+      <nav class="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700/70 shrink-0" id="mainNav">
+        <button data-view="briefing" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors bg-sky-600 text-white whitespace-nowrap">브리핑</button>
+        <button data-view="filtered" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors text-slate-300 hover:text-white whitespace-nowrap">광고 차단</button>
+        <button data-view="watchlist" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors text-slate-300 hover:text-white whitespace-nowrap">커버리지</button>
+        <button data-view="schema" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors text-slate-300 hover:text-white whitespace-nowrap">필터 기준</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+
+    <!-- Briefing Window & Quick Audio CTA -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3.5 shadow-sm">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            2026.12.20 (일) 오전 07:30 모닝 브리핑
+          </span>
+          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px]" id="windowToggle">
+            <button data-window="24" class="win-btn px-2 py-0.5 rounded font-medium text-slate-600 hover:text-slate-900">24시간</button>
+            <button data-window="48" class="win-btn px-2 py-0.5 rounded font-semibold bg-white text-slate-900 shadow-sm">48시간</button>
+            <button data-window="72" class="win-btn px-2 py-0.5 rounded font-medium text-slate-600 hover:text-slate-900">72시간(주말)</button>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500">전일·전전일 수집된 공시·리포트·뉴스 중 광고 및 중복 기사를 제외하고 신용 영향도 3점 이상만 선별했습니다.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openScriptBtn" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap">
+          음성 대본 보기
+        </button>
+        <button id="heroPlayBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-sm whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span>출근길 브리핑 듣기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- KPI Summary Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white border border-rose-200/80 rounded-xl p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-500">긴급 (5점)</p>
+          <p class="text-2xl font-bold text-rose-600 mt-0.5" id="kpiUrgent">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">등급·자금·전이 핵심</p>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-sm">5</div>
+      </div>
+      <div class="bg-white border border-amber-200/80 rounded-xl p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-500">중요 (4점)</p>
+          <p class="text-2xl font-bold text-amber-600 mt-0.5" id="kpiImportant">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">실적·정책·CAPEX</p>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">4</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-500">참고 (3점)</p>
+          <p class="text-2xl font-bold text-slate-800 mt-0.5" id="kpiRef">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">업황·월간 지표</p>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-sm">3</div>
+      </div>
+      <button id="kpiFilteredCard" class="text-left bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm flex items-center justify-between hover:bg-slate-800 transition-colors">
+        <div>
+          <p class="text-xs font-medium text-slate-300">차단된 광고·중복</p>
+          <p class="text-2xl font-bold text-sky-400 mt-0.5" id="kpiFiltered">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">클릭해 제외 사유 확인</p>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linejoin="round"/>
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </button>
+    </section>
+
+    <!-- VIEW: BRIEFING -->
+    <section id="view-briefing" class="space-y-4">
+      <!-- Track Tabs & Controls -->
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="trackTabs">
+          <button data-track="전체" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap">전체</button>
+          <button data-track="신평 업권" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">신평 업권</button>
+          <button data-track="자동차" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">자동차 (현대차·기아)</button>
+          <button data-track="2차전지" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">2차전지 (LG엔솔·SK온)</button>
+          <button data-track="롯데그룹" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">롯데그룹</button>
+          <button data-track="유통업" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">등급보유 유통사</button>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="minScoreSelect" class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <option value="3">영향도: 3점 이상 (전체)</option>
+              <option value="4">영향도: 4점 이상 (중요+긴급)</option>
+              <option value="5">영향도: 5점 (긴급만)</option>
+            </select>
+            <select id="directionSelect" class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <option value="전체">신용방향: 전체</option>
+              <option value="부정">부정 (주의)</option>
+              <option value="중립">중립</option>
+              <option value="긍정">긍정</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer select-none">
+              <input type="checkbox" id="spilloverOnly" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+              <span>계열사 전이 이슈만</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer select-none">
+              <input type="checkbox" id="bookmarkOnly" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+              <span>저장한 항목</span>
+            </label>
+          </div>
+          <div class="relative w-full md:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="기업명·키워드 검색..." class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- List Info Bar -->
+      <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+        <span id="resultCountLabel">총 0건의 신용 이슈가 표시됩니다</span>
+        <span class="hidden sm:inline">카드를 클릭하면 LLM 판별 근거를 확인하고, 스피커 버튼으로 개별 청취할 수 있습니다.</span>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="briefingList" class="grid grid-cols-1 gap-3"></div>
+    </section>
+
+    <!-- VIEW: FILTERED ADS/NOISE -->
+    <section id="view-filtered" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">광고·홍보·중복 자동 차단 로그</h2>
+          <p class="text-xs text-slate-500 mt-0.5">1차 규칙 필터(홍보 키워드·중복 클러스터) 및 2차 LLM 필터에서 신용도 무관으로 분류된 자료입니다.</p>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs" id="filterLogStageTabs">
+          <button data-stage="전체" class="stage-btn px-2.5 py-1 rounded-md font-semibold bg-slate-900 text-white">전체</button>
+          <button data-stage="1차 규칙 제외" class="stage-btn px-2.5 py-1 rounded-md font-medium bg-slate-100 text-slate-700">1차 규칙</button>
+          <button data-stage="2차 LLM 제외" class="stage-btn px-2.5 py-1 rounded-md font-medium bg-slate-100 text-slate-700">2차 LLM</button>
+          <button data-stage="중복 제거" class="stage-btn px-2.5 py-1 rounded-md font-medium bg-slate-100 text-slate-700">중복</button>
+        </div>
+      </div>
+      <div id="filteredList" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm divide-y divide-slate-100"></div>
+    </section>
+
+    <!-- VIEW: WATCHLIST -->
+    <section id="view-watchlist" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">커버리지 워치리스트 관리</h2>
+          <p class="text-xs text-slate-500 mt-0.5">모니터링할 기업을 추가하거나 활성 상태를 전환할 수 있습니다. 등급보유 유통사는 월 1회 자동 동기화 대상입니다.</p>
+        </div>
+        <form id="addEntityForm" class="flex items-center gap-2">
+          <select id="newEntityTrack" class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700">
+            <option value="자동차">자동차</option>
+            <option value="2차전지">2차전지</option>
+            <option value="롯데그룹">롯데그룹</option>
+            <option value="유통업">유통업</option>
+          </select>
+          <input type="text" id="newEntityName" placeholder="새 기업명 (예: 이마트24)" class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 w-40 sm:w-48 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 whitespace-nowrap">추가</button>
+        </form>
+      </div>
+      <div id="watchlistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- VIEW: SCHEMA & FILTER RULES -->
+    <section id="view-schema" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">1차 규칙 제외 키워드 (수집 단계)</h2>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">API 비용 절감</span>
+          </div>
+          <p class="text-xs text-slate-500">아래 키워드가 제목에 포함되고 재무·계약·등급·규제 단어가 없으면 LLM 호출 없이 즉시 차단합니다.</p>
+          <div class="flex flex-wrap gap-1.5" id="excludeKeywordsWrap"></div>
+          <div class="pt-3 border-t border-slate-100">
+            <h3 class="text-xs font-bold text-slate-800 mb-2">음성 낭독 우선순위 규칙</h3>
+            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+              <li>오프닝: 조회 기간, 긴급·중요 건수, 차단된 광고 건수 안내</li>
+              <li>낭독 순서: 긴급(5점) → 중요(4점) → 참고(3점), 동일 점수 시 계열사 전이 우선</li>
+              <li>요약 모드: <span class="font-semibold text-slate-800">헤드라인만</span>(약 1~2분) / <span class="font-semibold text-slate-800">전체 요약</span>(출근길 4~6분)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">LLM 판별·요약 JSON 스키마</h2>
+            <button id="copyPromptBtn" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">프롬프트 복사</button>
+          </div>
+          <pre id="promptTemplateBox" class="text-[11px] leading-relaxed bg-slate-950 text-slate-100 p-3.5 rounded-lg overflow-x-auto"></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Commute Audio Player Bar -->
+  <div id="audioPlayerDock" class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur border-t border-slate-800 text-white shadow-2xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <!-- Progress bar -->
+      <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden mb-2.5">
+        <div id="audioProgressFill" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <!-- Now Playing Info -->
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div id="eqVisualizer" class="flex items-end gap-0.5 h-5 shrink-0 px-1">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span id="audioStatusBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 whitespace-nowrap">출근길 오디오 대기</span>
+              <span id="audioQueueCounter" class="text-[11px] text-slate-400 whitespace-nowrap">0 / 0</span>
+              <span id="ttsFallbackNotice" class="hidden text-[10px] text-amber-300 truncate">브라우저 음성 미지원 · 자막 시뮬레이션</span>
+            </div>
+            <p id="audioNowPlayingTitle" class="text-xs sm:text-sm font-medium text-slate-100 truncate mt-0.5">재생 버튼을 누르면 현재 필터된 브리핑을 순서대로 읽어드립니다.</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+          <!-- Mode toggle -->
+          <button id="audioModeBtn" class="px-2 py-1 rounded-md text-[11px] font-semibold border border-slate-700 text-slate-200 hover:bg-slate-800 whitespace-nowrap" title="낭독 길이 전환">
+            전체 요약
+          </button>
+          <!-- Speed toggle -->
+          <select id="audioSpeedSelect" class="bg-slate-900 border border-slate-700 rounded-md px-2 py-1 text-[11px] font-semibold text-slate-200 focus:outline-none">
+            <option value="0.9">0.9x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="1.75">1.75x</option>
+          </select>
+
+          <div class="flex items-center gap-1.5">
+            <button id="prevTrackBtn" class="p-1.5 rounded-full hover:bg-slate-800 text-slate-300 hover:text-white" title="이전 항목">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button id="playPauseBtn" class="w-9 h-9 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center justify-center shadow transition-colors" title="재생/일시정지">
+              <svg id="playIcon" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pauseIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <button id="nextTrackBtn" class="p-1.5 rounded-full hover:bg-slate-800 text-slate-300 hover:text-white" title="다음 항목">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M16 18h2V6h-2zM6 18l8.5-6L6 6z"/></svg>
+            </button>
+            <button id="stopAudioBtn" class="p-1.5 rounded-full hover:bg-slate-800 text-slate-400 hover:text-rose-300" title="정지">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-start justify-between gap-3">
+        <div id="detailModalHeader" class="space-y-1"></div>
+        <button id="closeDetailModal" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="detailModalBody" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+        <button id="modalPlayBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          이 항목 음성 듣기
+        </button>
+        <button id="modalBookmarkBtn" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Audio Script Modal -->
+  <div id="scriptModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">출근길 음성 브리핑 전체 대본</h3>
+          <p class="text-xs text-slate-500 mt-0.5">현재 필터링된 브리핑 항목으로 자동 생성된 낭독 대본입니다.</p>
+        </div>
+        <button id="closeScriptModal" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1">
+        <pre id="fullScriptText" class="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200"></pre>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="copyScriptBtn" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">대본 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg border border-slate-700"></div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // Sample Prototype Data (Illustrative Mock Data for UI Preview)
+    // ------------------------------------------------------------------
+    let SAMPLE_ITEMS = [
+      {
+        id: 'cb-01',
+        hoursAgo: 14,
+        publishedAt: '2026-12-19 17:20',
+        source: 'NICE신용평가 (샘플)',
+        track: '롯데그룹',
+        entities: ['롯데케미칼', '롯데지주', '롯데물산'],
+        eventType: '등급·유동성',
+        creditDirection: '부정',
+        score: 5,
+        headline: '롯데케미칼 재무구조 개선 지연, 그룹 핵심 계열사 모니터링 강화',
+        summary: [
+          '범용 석유화학 스프레드 회복이 당초 예상보다 지연되면서 영업적자 축소 속도가 완만하다는 스페셜 코멘트가 게시되었습니다.',
+          '자체 자산매각 및 투자 축소 이행 여부를 중심으로 롯데지주·롯데물산 등 핵심 계열사로의 통합신용도 전이 가능성을 점검할 필요가 있습니다.'
+        ],
+        groupSpilloverNote: '롯데케미칼 신용도 변동 시 지주(롯데지주) 및 지원주체 계열사 전반의 등급 전망에 동반 영향 가능',
+        llmReason: '향후 12~24개월 내 현금흐름, 순차입금/EBITDA, 그룹 통합신용도 및 유사시 지원가능성에 직접 연결되는 1차 신평사 코멘트입니다.',
+        url: 'https://www.nicerating.com'
+      },
+      {
+        id: 'cb-02',
+        hoursAgo: 18,
+        publishedAt: '2026-12-19 13:10',
+        source: 'DART 전자공시 (샘플)',
+        track: '2차전지',
+        entities: ['SK온'],
+        eventType: '재무·자금조달',
+        creditDirection: '중립',
+        score: 5,
+        headline: 'SK온, 만기 도래 차입금 차환 목적 자금조달 구조 확정 공시',
+        summary: [
+          '단기 차입금 및 외화 채권 차환을 위한 장기 조달 전환 계획이 공시되며 단기 유동성 부담은 일정 부분 완화되었습니다.',
+          '다만 북미 합작공장 가동률과 고정비 부담을 감안할 때 이자보상능력 회복 시점에 대한 지속적인 추적이 필요합니다.'
+        ],
+        groupSpilloverNote: '모회사 계열의 재무지원 여력 및 추가 자본확충 여부 연계 모니터링 필요',
+        llmReason: '대규모 차환·자본구조 변동 공시로 유동성 대응력과 금융비용 추이에 직접 영향을 미칩니다.',
+        url: 'https://dart.fss.or.kr'
+      },
+      {
+        id: 'cb-03',
+        hoursAgo: 21,
+        publishedAt: '2026-12-19 10:05',
+        source: '한국기업평가 (샘플)',
+        track: '유통업',
+        entities: ['코리아세븐', '이마트24', 'GS리테일', 'BGF리테일'],
+        eventType: '업황·양극화',
+        creditDirection: '부정',
+        score: 4,
+        headline: '편의점 업태 내 상위·하위권 부채비율 및 수익성 K자 양극화 심화',
+        summary: [
+          '상위권(GS리테일·BGF리테일)의 안정적 현금창출과 달리, 하위권(코리아세븐·이마트24)은 점포 효율화 비용과 임차부채 부담으로 재무레버리지가 높은 수준을 지속하고 있습니다.',
+          '부진 점포 폐점 속도와 자체 PB/물류 효율화 성과에 따라 등급 하방 압력이 차별화될 전망입니다.'
+        ],
+        groupSpilloverNote: '코리아세븐(롯데그룹), 이마트24(신세계그룹) 등 그룹 유통 계열의 재무부담 점검 필요',
+        llmReason: '등급보유 유통사 전반의 부채비율·수익성·등급 방향성 비교를 담은 섹터 리포트입니다.',
+        url: 'https://www.korearatings.com'
+      },
+      {
+        id: 'cb-04',
+        hoursAgo: 29,
+        publishedAt: '2026-12-18 19:40',
+        source: '주요 경제지 (샘플)',
+        track: '자동차',
+        entities: ['현대차', '기아'],
+        eventType: '정책·규제',
+        creditDirection: '부정',
+        score: 4,
+        headline: '북미 완성차 관세·친환경차 인센티브 정책 변동성 확대 우려',
+        summary: [
+          '주요 수출 시장의 관세 부과 가능성 및 인센티브 축소 논의가 이어지며 완성차 업체의 영업이익률 방어력이 핵심 변수로 부상했습니다.',
+          '현대차·기아의 현지 생산 비중 확대 및 하이브리드 믹스 개선을 통한 현금흐름 완충 여력을 점검해야 합니다.'
+        ],
+        groupSpilloverNote: null,
+        llmReason: '매출 비중이 큰 북미 시장의 규제·관세 변수는 12개월 이상 영업이익과 FCF에 실질적 영향을 미칩니다.',
+        url: 'https://www.kisrating.com'
+      },
+      {
+        id: 'cb-05',
+        hoursAgo: 33,
+        publishedAt: '2026-12-18 15:30',
+        source: '한국신용평가 (샘플)',
+        track: '신평 업권',
+        entities: ['신평 3사 공통', '금융당국'],
+        eventType: '방법론·제도',
+        creditDirection: '중립',
+        score: 4,
+        headline: '제조·유통업 리스부채 조정지표 및 현금흐름 스트레스 테스트 기준 점검',
+        summary: [
+          '오프라인 유통사 및 대규모 설비투자 기업의 리스부채 실질 상환부담을 정교화하는 평가 기준 보완 논의가 공유되었습니다.',
+          '기존 신용등급을 보유한 유통사 전반의 조정 순차입금/EBITDA 지표 산정에 영향을 줄 수 있습니다.'
+        ],
+        groupSpilloverNote: null,
+        llmReason: '신평 업권 공통의 평가방법론·제도 변화로 커버리지 기업 전반에 적용되는 핵심 정보입니다.',
+        url: 'https://www.kisrating.com'
+      },
+      {
+        id: 'cb-06',
+        hoursAgo: 38,
+        publishedAt: '2026-12-18 11:15',
+        source: 'DART 전자공시 (샘플)',
+        track: '2차전지',
+        entities: ['LG에너지솔루션'],
+        eventType: '수주·CAPEX',
+        creditDirection: '긍정',
+        score: 4,
+        headline: 'LG엔솔, ESS용 배터리 장기 공급계약 체결 및 투자 속도 조절 병행',
+        summary: [
+          '북미 전력망향 에너지저장장치(ESS) 장기 공급계약이 신규 공시되며 EV 수요 둔화 구간에서의 포트폴리오 다각화 효과가 확인되었습니다.',
+          '신규 증설 속도 조절을 통해 연간 CAPEX 부담을 통제하며 잉여현금흐름 개선에 기여할 것으로 평가됩니다.'
+        ],
+        groupSpilloverNote: null,
+        llmReason: '신규 장기 수주와 CAPEX 통제 발표는 사업안정성 및 향후 현금흐름 방어력에 긍정적입니다.',
+        url: 'https://dart.fss.or.kr'
+      },
+      {
+        id: 'cb-07',
+        hoursAgo: 44,
+        publishedAt: '2026-12-18 09:00',
+        source: 'DART 전자공시 (샘플)',
+        track: '롯데그룹',
+        entities: ['롯데쇼핑', '롯데하이마트'],
+        eventType: '자산·구조조정',
+        creditDirection: '긍정',
+        score: 3,
+        headline: '롯데쇼핑, 비핵심 점포 자산유동화 및 온라인 적자 축소 추세 확인',
+        summary: [
+          '비핵심 부동산 유동화 진행 상황에 따라 단기 차입금 상환 재원이 확보될 전망입니다.',
+          '다만 롯데하이마트 등 가전 양판점 부문의 외형 축소 방어 여부는 추가 관찰이 필요합니다.'
+        ],
+        groupSpilloverNote: '그룹 유통부문 차입 축소 및 자산 효율화 기조 연계 모니터링',
+        llmReason: '유통업 자산매각·유동화 관련 공시로 차입금 감소 및 재무안정성 지표 개선에 참고 가치가 있습니다.',
+        url: 'https://dart.fss.or.kr'
+      },
+      {
+        id: 'cb-08',
+        hoursAgo: 60,
+        publishedAt: '2026-12-17 18:10',
+        source: '유통산업동향 (샘플)',
+        track: '유통업',
+        entities: ['신세계', '이마트', '현대백화점'],
+        eventType: '업황·실적',
+        creditDirection: '중립',
+        score: 3,
+        headline: '주요 백화점·대형마트 12월 중순 기존점 신장률 점검',
+        summary: [
+          '명품·패션 중심 백화점은 완만한 플러스 성장을 이어갔으나, 대형마트는 의무휴업 및 온라인 경쟁으로 보합권에 머물렀습니다.',
+          '4분기 성수기 매출이 재고자산 회전율과 단기 운전자본에 미치는 영향을 확인할 수 있는 지표입니다.'
+        ],
+        groupSpilloverNote: null,
+        llmReason: '등급보유 유통사의 단기 영업현금흐름을 가늠하는 업황 통계입니다.',
+        url: 'https://www.korearatings.com'
+      },
+      {
+        id: 'cb-09',
+        hoursAgo: 66,
+        publishedAt: '2026-12-17 14:20',
+        source: 'NICE신용평가 (샘플)',
+        track: '자동차',
+        entities: ['현대차', '기아'],
+        eventType: '업황·지표',
+        creditDirection: '긍정',
+        score: 3,
+        headline: '국내 완성차 글로벌 친환경차 도매 판매 비중 상승 지속',
+        summary: [
+          '하이브리드 모델 판매 호조가 전기차 성장 둔화를 상쇄하며 평균판매단가(ASP) 방어에 기여하고 있습니다.',
+          '탄탄한 영업현금흐름을 바탕으로 대규모 R&D 및 주주환원 부담을 안정적으로 흡수 중인 것으로 파악됩니다.'
+        ],
+        groupSpilloverNote: null,
+        llmReason: '완성차 업황 핵심 지표로 신용등급 방어력을 뒷받침하는 참고 리포트입니다.',
+        url: 'https://www.nicerating.com'
+      }
+    ];
+
+    let FILTERED_LOGS = [
+      {
+        id: 'fl-1', stage: '1차 규칙 제외', source: '보도자료', entity: '롯데쇼핑',
+        title: '롯데백화점, 연말 맞이 크리스마스 팝업스토어·할인전 개최',
+        reason: '제외 키워드 감지: 팝업스토어, 할인전 (재무·등급·계약 단어 없음)'
+      },
+      {
+        id: 'fl-2', stage: '1차 규칙 제외', source: '경제지', entity: '현대차',
+        title: '현대차, 사회공헌 대상 수상… 취약계층 지원 캠페인 진행',
+        reason: '제외 키워드 감지: 사회공헌, 대상, 수상'
+      },
+      {
+        id: 'fl-3', stage: '1차 규칙 제외', source: '산업지', entity: 'GS리테일',
+        title: 'GS25, 겨울철 신메뉴 출시 기념 1+1 이벤트 안내',
+        reason: '제외 키워드 감지: 신메뉴, 출시 기념, 이벤트'
+      },
+      {
+        id: 'fl-4', stage: '2차 LLM 제외', source: '일간지', entity: 'LG에너지솔루션',
+        title: 'LG엔솔, 사내 임직원 소통 콘서트 및 가족 초청 행사 성료',
+        reason: 'LLM 판별 1점 (홍보성/내부 행사): 현금흐름·부채·사업안정성 영향 없음'
+      },
+      {
+        id: 'fl-5', stage: '2차 LLM 제외', source: '온라인매체', entity: '기아',
+        title: '기아 신형 전기차 시승기… “넓은 실내와 부드러운 승차감”',
+        reason: 'LLM 판별 2점 (협찬·제품 리뷰성): 신용평가 유의미 수치 부재'
+      },
+      {
+        id: 'fl-6', stage: '중복 제거', source: '뉴스통신사', entity: 'SK온',
+        title: 'SK온 차입금 차환 구조 확정… 유동성 확보 (타 매체 7건 동일 재송고)',
+        reason: 'cb-02 DART 원문 클러스터와 유사도 0.94 — 원문 공시 1건만 유지'
+      },
+      {
+        id: 'fl-7', stage: '중복 제거', source: '경제지', entity: '롯데케미칼',
+        title: '나신평 “롯데케미칼 재무구조 개선 지연” (동일 리포트 요약 기사 5건)',
+        reason: 'cb-01 신평사 원문 리포트와 중복 — 원문 1건만 유지'
+      },
+      {
+        id: 'fl-8', stage: '1차 규칙 제외', source: '보도자료', entity: 'BGF리테일',
+        title: 'CU, 연말 한정판 굿즈 사전예약 오픈',
+        reason: '제외 키워드 감지: 사전예약, 한정판'
+      }
+    ];
+
+    const DEFAULT_WATCHLIST = [
+      { id: 'w-1', track: '자동차', name: '현대차', ratingNote: '핵심 완성차', active: true },
+      { id: 'w-2', track: '자동차', name: '기아', ratingNote: '핵심 완성차', active: true },
+      { id: 'w-3', track: '2차전지', name: 'LG에너지솔루션', ratingNote: '배터리 셀', active: true },
+      { id: 'w-4', track: '2차전지', name: 'SK온', ratingNote: '배터리 셀', active: true },
+      { id: 'w-5', track: '롯데그룹', name: '롯데지주', ratingNote: '지주·통합신용도', active: true },
+      { id: 'w-6', track: '롯데그룹', name: '롯데케미칼', ratingNote: '그룹 전이 핵심', active: true },
+      { id: 'w-7', track: '롯데그룹', name: '롯데쇼핑', ratingNote: '그룹 유통 핵심', active: true },
+      { id: 'w-8', track: '롯데그룹', name: '롯데물산', ratingNote: '부동산·지원주체', active: true },
+      { id: 'w-9', track: '롯데그룹', name: '롯데캐피탈', ratingNote: '여전 계열', active: true },
+      { id: 'w-10', track: '롯데그룹', name: '롯데렌탈', ratingNote: '렌탈 계열', active: true },
+      { id: 'w-11', track: '유통업', name: '신세계', ratingNote: '등급보유 유통사', active: true },
+      { id: 'w-12', track: '유통업', name: '이마트', ratingNote: '등급보유 유통사', active: true },
+      { id: 'w-13', track: '유통업', name: '현대백화점', ratingNote: '등급보유 유통사', active: true },
+      { id: 'w-14', track: '유통업', name: 'GS리테일', ratingNote: '등급보유 유통사', active: true },
+      { id: 'w-15', track: '유통업', name: 'BGF리테일', ratingNote: '등급보유 유통사', active: true },
+      { id: 'w-16', track: '유통업', name: '코리아세븐', ratingNote: '편의점 하위권 점검', active: true },
+      { id: 'w-17', track: '유통업', name: '이마트24', ratingNote: '편의점 하위권 점검', active: true },
+      { id: 'w-18', track: '유통업', name: '롯데하이마트', ratingNote: '양판점 점검', active: true }
+    ];
+
+    const EXCLUDE_KEYWORDS = [
+      '팝업스토어', '할인전', '프로모션', '이벤트', '신메뉴', '출시 기념',
+      '사전예약', '한정판', '시승기', '수상', '선정', '기부', '봉사',
+      '사회공헌', 'ESG 대상', '협찬', '임직원 콘서트', '굿즈'
+    ];
+
+    const PROMPT_TEMPLATE = `당신은 한국 신용평가 애널리스트를 돕는 모닝 브리핑 필터링 엔진입니다.
+아래 기사/공시가 향후 12~24개월 내 기업의 현금흐름, 부채상환능력, 자본구조, 사업안정성 또는 그룹 통합신용도에 실질적 영향을 미치는지 평가하세요.
+
+[제외 기준]
+- 신제품·할인·팝업·이벤트 홍보, 수상·CSR·ESG 캠페인, 단순 주가 등락, 시승기/협찬 기사는 is_promotional=true, score=1~2로 처리
+
+[점수 기준]
+- 5점(긴급): 등급/전망 변동, 부도/EOD, 대규모 증자·차환, 감사의견 이상, 그룹 지원/전이
+- 4점(중요): 대규모 CAPEX·M&A·자산매각, 관세/보조금 정책 급변, 리콜·소송·제재
+- 3점(참고): 업종 통계, 신평사 스페셜 리포트, 주요 업태 매출 동향
+
+[반환 JSON 스키마]
+{
+  "is_credit_relevant": true,
+  "is_promotional": false,
+  "score": 4,
+  "track": "롯데그룹",
+  "entities": ["롯데케미칼", "롯데지주"],
+  "event_type": "등급·유동성",
+  "credit_direction": "부정",
+  "headline": "한 줄 핵심 요약 (25자 내외)",
+  "summary": ["핵심 사실 및 수치", "향후 12~24개월 신용 영향"],
+  "group_spillover_note": "전이 가능성 있으면 기재, 없으면 null"
+}`;
+
+    // ------------------------------------------------------------------
+    // App State
+    // ------------------------------------------------------------------
+    const state = {
+      view: 'briefing',
+      windowHours: 48,
+      track: '전체',
+      minScore: 3,
+      direction: '전체',
+      spilloverOnly: false,
+      bookmarkOnly: false,
+      search: '',
+      filterLogStage: '전체',
+      bookmarks: loadStorage('cb_bookmarks', []),
+      watchlist: loadStorage('cb_watchlist', DEFAULT_WATCHLIST),
+      selectedItemId: null,
+      // Audio state
+      audioQueue: [],
+      audioIndex: -1,
+      isPlaying: false,
+      isPaused: false,
+      audioMode: 'full', // 'full' | 'headline'
+      audioRate: 1.0,
+      simTimer: null
+    };
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('클립보드에 복사되었습니다.')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('클립보드에 복사되었습니다.');
+      } catch (e) {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ------------------------------------------------------------------
+    // Filtering & Sorting
+    // ------------------------------------------------------------------
+    function getWindowItems() {
+      return SAMPLE_ITEMS.filter(item => item.hoursAgo <= state.windowHours);
+    }
+
+    function getFilteredItems() {
+      const q = state.search.trim().toLowerCase();
+      return getWindowItems()
+        .filter(item => state.track === '전체' || item.track === state.track)
+        .filter(item => item.score >= state.minScore)
+        .filter(item => state.direction === '전체' || item.creditDirection === state.direction)
+        .filter(item => !state.spilloverOnly || Boolean(item.groupSpilloverNote))
+        .filter(item => !state.bookmarkOnly || state.bookmarks.includes(item.id))
+        .filter(item => {
+          if (!q) return true;
+          const hay = [item.headline, item.track, item.eventType, item.source, ...item.entities, ...item.summary].join(' ').toLowerCase();
+          return hay.includes(q);
+        })
+        .sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          const aSp = a.groupSpilloverNote ? 1 : 0;
+          const bSp = b.groupSpilloverNote ? 1 : 0;
+          if (bSp !== aSp) return bSp - aSp;
+          return a.hoursAgo - b.hoursAgo;
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // Rendering
+    // ------------------------------------------------------------------
+    function renderKPIs() {
+      const winItems = getWindowItems();
+      document.getElementById('kpiUrgent').textContent = winItems.filter(i => i.score === 5).length;
+      document.getElementById('kpiImportant').textContent = winItems.filter(i => i.score === 4).length;
+      document.getElementById('kpiRef').textContent = winItems.filter(i => i.score === 3).length;
+      document.getElementById('kpiFiltered').textContent = FILTERED_LOGS.length;
+    }
+
+    function scoreBadgeClass(score) {
+      if (score === 5) return 'bg-rose-50 text-rose-700 border-rose-200';
+      if (score === 4) return 'bg-amber-50 text-amber-700 border-amber-200';
+      return 'bg-slate-100 text-slate-700 border-slate-200';
+    }
+
+    function scoreLabel(score) {
+      if (score === 5) return '5점 · 긴급';
+      if (score === 4) return '4점 · 중요';
+      return '3점 · 참고';
+    }
+
+    function directionBadgeClass(dir) {
+      if (dir === '부정') return 'bg-red-100/80 text-red-700';
+      if (dir === '긍정') return 'bg-emerald-100/80 text-emerald-700';
+      return 'bg-slate-100 text-slate-600';
+    }
+
+    function renderBriefingList() {
+      const items = getFilteredItems();
+      const container = document.getElementById('briefingList');
+      document.getElementById('resultCountLabel').textContent = `총 ${items.length}건의 신용 이슈가 표시됩니다`;
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center">
+            <p class="text-sm font-semibold text-slate-700">조건에 맞는 신용 이슈가 없습니다.</p>
+            <p class="text-xs text-slate-500 mt-1">조회 기간이나 영향도 필터를 완화해 보세요.</p>
+          </div>`;
+        return;
+      }
+
+      const activeId = (state.audioIndex >= 0 && state.audioQueue[state.audioIndex]) ? state.audioQueue[state.audioIndex].id : null;
+
+      container.innerHTML = items.map(item => {
+        const isBookmarked = state.bookmarks.includes(item.id);
+        const isPlayingThis = activeId === item.id && state.isPlaying;
+        return `
+          <article data-id="${item.id}" class="brief-card bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm hover:border-slate-300 transition-all cursor-pointer ${isPlayingThis ? 'card-active-audio' : ''}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${scoreBadgeClass(item.score)}">${scoreLabel(item.score)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${directionBadgeClass(item.creditDirection)}">신용 ${item.creditDirection}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-100">${item.track}</span>
+                <span class="text-[11px] font-medium text-slate-500">${item.eventType}</span>
+                ${item.groupSpilloverNote ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">계열사 전이 주의</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                <span>${item.source}</span>
+                <span>·</span>
+                <span>${item.publishedAt}</span>
+              </div>
+            </div>
+
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-2">${item.headline}</h3>
+
+            <ul class="space-y-1 text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              ${item.summary.map(line => `<li class="flex gap-2"><span class="text-slate-300 shrink-0">•</span><span>${line}</span></li>`).join('')}
+            </ul>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.entities.map(ent => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">#${ent}</span>`).join('')}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button data-play-id="${item.id}" class="card-play-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${isPlayingThis ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} transition-colors">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span>${isPlayingThis ? '읽는 중' : '듣기'}</span>
+                </button>
+                <button data-bookmark-id="${item.id}" class="card-bm-btn p-1.5 rounded-lg border ${isBookmarked ? 'border-amber-300 bg-amber-50 text-amber-600' : 'border-slate-200 text-slate-400 hover:text-slate-700 hover:bg-slate-50'}" title="저장">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.brief-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.card-play-btn') || e.target.closest('.card-bm-btn')) return;
+          openDetailModal(card.dataset.id);
+        });
+      });
+
+      container.querySelectorAll('.card-play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSingleItemById(btn.dataset.playId);
+        });
+      });
+
+      container.querySelectorAll('.card-bm-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleBookmark(btn.dataset.bookmarkId);
+        });
+      });
+    }
+
+    function renderFilteredLogs() {
+      const container = document.getElementById('filteredList');
+      const logs = FILTERED_LOGS.filter(l => state.filterLogStage === '전체' || l.stage === state.filterLogStage);
+      container.innerHTML = logs.map(l => {
+        const badgeColor = l.stage === '1차 규칙 제외' ? 'bg-amber-50 text-amber-700 border-amber-200'
+          : l.stage === '2차 LLM 제외' ? 'bg-purple-50 text-purple-700 border-purple-200'
+          : 'bg-slate-100 text-slate-700 border-slate-200';
+        return `
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/70">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeColor}">${l.stage}</span>
+                <span class="text-[11px] font-semibold text-slate-600">${l.entity}</span>
+                <span class="text-[11px] text-slate-400">· ${l.source}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-800 line-through decoration-slate-300">${l.title}</p>
+            </div>
+            <p class="text-[11px] text-slate-500 sm:text-right shrink-0 max-w-xs">${l.reason}</p>
+          </div>`;
+      }).join('');
+    }
+
+    function renderWatchlist() {
+      const tracks = ['자동차', '2차전지', '롯데그룹', '유통업'];
+      const grid = document.getElementById('watchlistGrid');
+      grid.innerHTML = tracks.map(tr => {
+        const ents = state.watchlist.filter(w => w.track === tr);
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h3 class="text-sm font-bold text-slate-900">${tr}</h3>
+              <span class="text-[11px] font-semibold text-slate-500">${ents.filter(e => e.active).length} / ${ents.length} 활성</span>
+            </div>
+            <div class="space-y-2">
+              ${ents.map(e => `
+                <div class="flex items-center justify-between gap-2 text-xs bg-slate-50 border border-slate-100 rounded-lg px-3 py-2">
+                  <div>
+                    <span class="font-semibold text-slate-800">${e.name}</span>
+                    <span class="text-[11px] text-slate-400 ml-1.5">${e.ratingNote}</span>
+                  </div>
+                  <button data-toggle-entity="${e.id}" class="px-2 py-0.5 rounded font-semibold text-[11px] transition-colors ${e.active ? 'bg-sky-600 text-white' : 'bg-slate-200 text-slate-600'}">
+                    ${e.active ? 'ON' : 'OFF'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-toggle-entity]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.watchlist.find(w => w.id === btn.dataset.toggleEntity);
+          if (item) {
+            item.active = !item.active;
+            saveStorage('cb_watchlist', state.watchlist);
+            renderWatchlist();
+          }
+        });
+      });
+    }
+
+    function renderSchemaView() {
+      document.getElementById('excludeKeywordsWrap').innerHTML = EXCLUDE_KEYWORDS.map(kw =>
+        `<span class="text-xs font-medium px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">${kw}</span>`
+      ).join('');
+      document.getElementById('promptTemplateBox').textContent = PROMPT_TEMPLATE;
+    }
+
+    function renderView() {
+      ['briefing', 'filtered', 'watchlist', 'schema'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', state.view !== v);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.view === state.view;
+        btn.className = `nav-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${active ? 'bg-sky-600 text-white' : 'text-slate-300 hover:text-white'}`;
+      });
+      renderKPIs();
+      if (state.view === 'briefing') renderBriefingList();
+      if (state.view === 'filtered') renderFilteredLogs();
+      if (state.view === 'watchlist') renderWatchlist();
+      if (state.view === 'schema') renderSchemaView();
+    }
+
+    // ------------------------------------------------------------------
+    // Bookmarks & Modals
+    // ------------------------------------------------------------------
+    function toggleBookmark(id) {
+      if (state.bookmarks.includes(id)) {
+        state.bookmarks = state.bookmarks.filter(b => b !== id);
+        showToast('저장을 해제했습니다.');
+      } else {
+        state.bookmarks.push(id);
+        showToast('중요 브리핑으로 저장했습니다.');
+      }
+      saveStorage('cb_bookmarks', state.bookmarks);
+      renderBriefingList();
+      if (state.selectedItemId === id) updateDetailBookmarkBtn(id);
+    }
+
+    function updateDetailBookmarkBtn(id) {
+      const btn = document.getElementById('modalBookmarkBtn');
+      const saved = state.bookmarks.includes(id);
+      btn.textContent = saved ? '저장됨 (해제)' : '저장';
+      btn.className = saved
+        ? 'px-3.5 py-2 rounded-lg border border-amber-300 bg-amber-50 text-xs font-semibold text-amber-700'
+        : 'px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100';
+    }
+
+    function openDetailModal(id) {
+      const item = SAMPLE_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      state.selectedItemId = id;
+      document.getElementById('detailModalHeader').innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${scoreBadgeClass(item.score)}">${scoreLabel(item.score)}</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${directionBadgeClass(item.creditDirection)}">신용 ${item.creditDirection}</span>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-sky-50 text-sky-700">${item.track} · ${item.eventType}</span>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 mt-1">${item.headline}</h3>
+        <p class="text-[11px] text-slate-400">${item.source} · ${item.publishedAt}</p>
+      `;
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider">핵심 요약</h4>
+          <ul class="space-y-1.5 text-sm text-slate-700 leading-relaxed">
+            ${item.summary.map(s => `<li class="flex gap-2"><span class="text-sky-500 font-bold">•</span><span>${s}</span></li>`).join('')}
+          </ul>
+        </div>
+        ${item.groupSpilloverNote ? `
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5">
+          <h4 class="text-xs font-bold text-indigo-800 mb-1">계열사 전이 체크포인트</h4>
+          <p class="text-xs text-indigo-700 leading-relaxed">${item.groupSpilloverNote}</p>
+        </div>` : ''}
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <h4 class="text-xs font-bold text-slate-700 mb-1">LLM 판별 근거 (광고 아님 판정)</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${item.llmReason}</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div class="flex flex-wrap gap-1.5">
+            ${item.entities.map(e => `<span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-700">#${e}</span>`).join('')}
+          </div>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sky-600 hover:underline">원문 출처 이동 ↗</a>
+        </div>
+      `;
+      updateDetailBookmarkBtn(id);
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    // ------------------------------------------------------------------
+    // Commute Audio Briefing Engine (Web Speech API + Safe Simulation Fallback)
+    // ------------------------------------------------------------------
+    function buildItemSpeechText(item, idx, total) {
+      const orderPrefix = total > 1 ? `${idx + 1}번째 소식입니다. ` : '';
+      const spillover = item.groupSpilloverNote ? ` 계열사 전이 참고: ${item.groupSpilloverNote}.` : '';
+      if (state.audioMode === 'headline') {
+        return `${orderPrefix}${item.track} 분야, ${item.score}점 ${item.creditDirection} 이슈. ${item.headline}.`;
+      }
+      return `${orderPrefix}${item.track} 분야, ${item.score}점 ${item.creditDirection} 이슈입니다. ${item.headline}. ${item.summary.join(' ')}${spillover}`;
+    }
+
+    function buildFullScript() {
+      const items = getFilteredItems();
+      const urgent = items.filter(i => i.score === 5).length;
+      const imp = items.filter(i => i.score === 4).length;
+      const header = `안녕하세요. 2026년 12월 20일 오전 출근길 신용평가 브리핑입니다. 최근 ${state.windowHours}시간 동안 광고와 중복 ${FILTERED_LOGS.length}건을 제외하고, 총 ${items.length}건(긴급 ${urgent}건, 중요 ${imp}건)의 핵심 이슈를 추렸습니다.`;
+      if (items.length === 0) return header + '\n\n현재 필터 조건에 해당하는 브리핑 항목이 없습니다.';
+      const body = items.map((item, idx) => `\n[${idx + 1}/${items.length}] ${buildItemSpeechText(item, idx, items.length)}`).join('\n');
+      return header + '\n' + body + '\n\n이상으로 오늘의 신용평가 모닝 브리핑을 마칩니다.';
+    }
+
+    function updateAudioUI() {
+      const dock = document.getElementById('audioPlayerDock');
+      const eq = document.getElementById('eqVisualizer');
+      const badge = document.getElementById('audioStatusBadge');
+      const title = document.getElementById('audioNowPlayingTitle');
+      const counter = document.getElementById('audioQueueCounter');
+      const fill = document.getElementById('audioProgressFill');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+
+      const total = state.audioQueue.length;
+      const current = state.audioIndex >= 0 ? state.audioQueue[state.audioIndex] : null;
+
+      eq.classList.toggle('playing', state.isPlaying && !state.isPaused);
+      playIcon.classList.toggle('hidden', state.isPlaying && !state.isPaused);
+      pauseIcon.classList.toggle('hidden', !(state.isPlaying && !state.isPaused));
+
+      if (state.isPlaying && !state.isPaused) {
+        badge.textContent = '재생 중';
+        badge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500 text-slate-950 whitespace-nowrap';
+      } else if (state.isPaused) {
+        badge.textContent = '일시정지';
+        badge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 whitespace-nowrap';
+      } else {
+        badge.textContent = '출근길 오디오 대기';
+        badge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 whitespace-nowrap';
+      }
+
+      counter.textContent = total > 0 && state.audioIndex >= 0 ? `${state.audioIndex + 1} / ${total}` : `0 / ${total}`;
+      if (current) {
+        title.textContent = `[${current.track} · ${current.score}점] ${current.headline}`;
+        fill.style.width = `${Math.round(((state.audioIndex + 1) / Math.max(total, 1)) * 100)}%`;
+      } else {
+        title.textContent = '재생 버튼을 누르면 현재 필터된 브리핑을 순서대로 읽어드립니다.';
+        fill.style.width = '0%';
+      }
+
+      document.getElementById('audioModeBtn').textContent = state.audioMode === 'full' ? '전체 요약' : '헤드라인만';
+      if (state.view === 'briefing') renderBriefingList();
+    }
+
+    function cancelSpeech() {
+      clearTimeout(state.simTimer);
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakCurrentIndex() {
+      cancelSpeech();
+      if (state.audioIndex < 0 || state.audioIndex >= state.audioQueue.length) {
+        stopAudio();
+        showToast('출근길 브리핑 재생을 완료했습니다.');
+        return;
+      }
+
+      const item = state.audioQueue[state.audioIndex];
+      const text = buildItemSpeechText(item, state.audioIndex, state.audioQueue.length);
+      state.isPlaying = true;
+      state.isPaused = false;
+      updateAudioUI();
+
+      const hasTTS = ('speechSynthesis' in window) && typeof SpeechSynthesisUtterance !== 'undefined';
+      const fallbackNotice = document.getElementById('ttsFallbackNotice');
+
+      if (!hasTTS) {
+        fallbackNotice.classList.remove('hidden');
+        const durationMs = Math.max(2500, Math.round((text.length * 60) / state.audioRate));
+        state.simTimer = setTimeout(() => {
+          if (state.isPlaying && !state.isPaused) {
+            state.audioIndex += 1;
+            speakCurrentIndex();
+          }
+        }, durationMs);
+        return;
+      }
+
+      try {
+        fallbackNotice.classList.add('hidden');
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ko-KR';
+        utter.rate = state.audioRate;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('ko'));
+        if (koVoice) utter.voice = koVoice;
+
+        utter.onend = () => {
+          if (state.isPlaying && !state.isPaused) {
+            state.audioIndex += 1;
+            speakCurrentIndex();
+          }
+        };
+        utter.onerror = () => {
+          // If browser blocks synthesis in preview, fall back to visual timer simulation
+          fallbackNotice.classList.remove('hidden');
+          const durationMs = Math.max(3000, Math.round((text.length * 55) / state.audioRate));
+          state.simTimer = setTimeout(() => {
+            if (state.isPlaying && !state.isPaused) {
+              state.audioIndex += 1;
+              speakCurrentIndex();
+            }
+          }, durationMs);
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        fallbackNotice.classList.remove('hidden');
+        state.simTimer = setTimeout(() => {
+          if (state.isPlaying && !state.isPaused) {
+            state.audioIndex += 1;
+            speakCurrentIndex();
+          }
+        }, 4500);
+      }
+    }
+
+    function startQueuePlayback() {
+      const items = getFilteredItems();
+      if (items.length === 0) {
+        showToast('재생할 브리핑 항목이 없습니다.');
+        return;
+      }
+      state.audioQueue = items;
+      state.audioIndex = 0;
+      speakCurrentIndex();
+    }
+
+    function playSingleItemById(id) {
+      const items = getFilteredItems();
+      const idx = items.findIndex(i => i.id === id);
+      if (idx >= 0) {
+        state.audioQueue = items;
+        state.audioIndex = idx;
+      } else {
+        const single = SAMPLE_ITEMS.find(i => i.id === id);
+        if (!single) return;
+        state.audioQueue = [single];
+        state.audioIndex = 0;
+      }
+      speakCurrentIndex();
+    }
+
+    function togglePlayPause() {
+      if (!state.isPlaying && !state.isPaused) {
+        startQueuePlayback();
+        return;
+      }
+      if (state.isPlaying && !state.isPaused) {
+        state.isPaused = true;
+        cancelSpeech();
+        updateAudioUI();
+      } else {
+        state.isPaused = false;
+        speakCurrentIndex();
+      }
+    }
+
+    function stopAudio() {
+      cancelSpeech();
+      state.isPlaying = false;
+      state.isPaused = false;
+      state.audioIndex = -1;
+      updateAudioUI();
+    }
+
+    // ------------------------------------------------------------------
+    // Event Wiring
+    // ------------------------------------------------------------------
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        renderView();
+      });
+    });
+
+    document.getElementById('kpiFilteredCard').addEventListener('click', () => {
+      state.view = 'filtered';
+      renderView();
+    });
+
+    document.querySelectorAll('.win-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.windowHours = Number(btn.dataset.window);
+        document.querySelectorAll('.win-btn').forEach(b => {
+          const active = Number(b.dataset.window) === state.windowHours;
+          b.className = active
+            ? 'win-btn px-2 py-0.5 rounded font-semibold bg-white text-slate-900 shadow-sm'
+            : 'win-btn px-2 py-0.5 rounded font-medium text-slate-600 hover:text-slate-900';
+        });
+        renderKPIs();
+        if (state.view === 'briefing') renderBriefingList();
+      });
+    });
+
+    document.querySelectorAll('.track-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.track = btn.dataset.track;
+        document.querySelectorAll('.track-btn').forEach(b => {
+          const active = b.dataset.track === state.track;
+          b.className = active
+            ? 'track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap'
+            : 'track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap';
+        });
+        renderBriefingList();
+      });
+    });
+
+    document.getElementById('minScoreSelect').addEventListener('change', (e) => {
+      state.minScore = Number(e.target.value);
+      renderBriefingList();
+    });
+    document.getElementById('directionSelect').addEventListener('change', (e) => {
+      state.direction = e.target.value;
+      renderBriefingList();
+    });
+    document.getElementById('spilloverOnly').addEventListener('change', (e) => {
+      state.spilloverOnly = e.target.checked;
+      renderBriefingList();
+    });
+    document.getElementById('bookmarkOnly').addEventListener('change', (e) => {
+      state.bookmarkOnly = e.target.checked;
+      renderBriefingList();
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderBriefingList();
+    });
+
+    document.querySelectorAll('.stage-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filterLogStage = btn.dataset.stage;
+        document.querySelectorAll('.stage-btn').forEach(b => {
+          const active = b.dataset.stage === state.filterLogStage;
+          b.className = active
+            ? 'stage-btn px-2.5 py-1 rounded-md font-semibold bg-slate-900 text-white'
+            : 'stage-btn px-2.5 py-1 rounded-md font-medium bg-slate-100 text-slate-700';
+        });
+        renderFilteredLogs();
+      });
+    });
+
+    document.getElementById('addEntityForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newEntityName');
+      const track = document.getElementById('newEntityTrack').value;
+      const name = input.value.trim();
+      if (!name) return;
+      state.watchlist.push({
+        id: 'w-' + Date.now(),
+        track,
+        name,
+        ratingNote: '사용자 추가',
+        active: true
+      });
+      saveStorage('cb_watchlist', state.watchlist);
+      input.value = '';
+      renderWatchlist();
+      showToast(`${name} 기업을 워치리스트에 추가했습니다.`);
+    });
+
+    document.getElementById('copyPromptBtn').addEventListener('click', () => copyText(PROMPT_TEMPLATE));
+
+    // Audio controls
+    document.getElementById('heroPlayBtn').addEventListener('click', startQueuePlayback);
+    document.getElementById('playPauseBtn').addEventListener('click', togglePlayPause);
+    document.getElementById('stopAudioBtn').addEventListener('click', stopAudio);
+    document.getElementById('nextTrackBtn').addEventListener('click', () => {
+      if (state.audioQueue.length === 0) return startQueuePlayback();
+      state.audioIndex = Math.min(state.audioQueue.length - 1, state.audioIndex + 1);
+      speakCurrentIndex();
+    });
+    document.getElementById('prevTrackBtn').addEventListener('click', () => {
+      if (state.audioQueue.length === 0) return startQueuePlayback();
+      state.audioIndex = Math.max(0, state.audioIndex - 1);
+      speakCurrentIndex();
+    });
+    document.getElementById('audioModeBtn').addEventListener('click', () => {
+      state.audioMode = state.audioMode === 'full' ? 'headline' : 'full';
+      updateAudioUI();
+      showToast(state.audioMode === 'full' ? '출근길 전체 요약 모드로 전환했습니다.' : '헤드라인 빠르게 듣기 모드로 전환했습니다.');
+    });
+    document.getElementById('audioSpeedSelect').addEventListener('change', (e) => {
+      state.audioRate = Number(e.target.value);
+      if (state.isPlaying && !state.isPaused) speakCurrentIndex();
+    });
+
+    // Modals
+    document.getElementById('closeDetailModal').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.add('hidden');
+    });
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') document.getElementById('detailModal').classList.add('hidden');
+    });
+    document.getElementById('modalPlayBtn').addEventListener('click', () => {
+      if (state.selectedItemId) playSingleItemById(state.selectedItemId);
+    });
+    document.getElementById('modalBookmarkBtn').addEventListener('click', () => {
+      if (state.selectedItemId) toggleBookmark(state.selectedItemId);
+    });
+
+    document.getElementById('openScriptBtn').addEventListener('click', () => {
+      document.getElementById('fullScriptText').textContent = buildFullScript();
+      document.getElementById('scriptModal').classList.remove('hidden');
+    });
+    document.getElementById('closeScriptModal').addEventListener('click', () => {
+      document.getElementById('scriptModal').classList.add('hidden');
+    });
+    document.getElementById('scriptModal').addEventListener('click', (e) => {
+      if (e.target.id === 'scriptModal') document.getElementById('scriptModal').classList.add('hidden');
+    });
+    document.getElementById('copyScriptBtn').addEventListener('click', () => {
+      copyText(document.getElementById('fullScriptText').textContent);
+    });
+
+    // Initial render
+    renderView();
+    updateAudioUI();
+
+    // PWA Service Worker + Live briefing.json loader
+    async function loadLiveBriefing() {
+      try {
+        const res = await fetch('./data/briefing.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          SAMPLE_ITEMS = data.items;
+        }
+        if (Array.isArray(data.filteredLogs)) {
+          FILTERED_LOGS = data.filteredLogs;
+        }
+        renderView();
+        updateAudioUI();
+        if (data.mode === 'live') {
+          showToast('최신 모닝 브리핑을 불러왔습니다.');
+        }
+      } catch (e) {
+        // Fallback silently to embedded sample data
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    loadLiveBriefing();
+
+  </script>
+</body>
+</html>
