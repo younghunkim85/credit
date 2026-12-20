@@ -63,7 +63,7 @@
             <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">CreditBrief</h1>
             <span class="hidden sm:inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 whitespace-nowrap">PWA 앱</span>
           </div>
-          <p class="text-[11px] text-slate-400 truncate">자동차 · 2차전지 · 유통 · 롯데그룹 신용평가 모니터링</p>
+          <p class="text-[11px] text-slate-400 truncate">공시·기사 선행 포착 · 자동차·2차전지·유통·롯데그룹</p>
         </div>
       </div>
 
@@ -93,7 +93,7 @@
             <button data-window="72" class="win-btn px-2 py-0.5 rounded font-medium text-slate-600 hover:text-slate-900">72시간(주말)</button>
           </div>
         </div>
-        <p class="text-xs text-slate-500">전일·전전일 수집된 공시·리포트·뉴스 중 광고 및 중복 기사를 제외하고 신용 영향도 3점 이상만 선별했습니다.</p>
+        <p class="text-xs text-slate-500">신평사 리포트보다 한발 앞서 DART 공시·주요 기사에서 신용 영향(재무·차입·실적·규제)이 큰 이슈만 원문 출처·게시일시와 함께 선별했습니다.</p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="openScriptBtn" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap">
@@ -153,7 +153,7 @@
       <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-3">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="trackTabs">
           <button data-track="전체" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap">전체</button>
-          <button data-track="신평 업권" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">신평 업권</button>
+          <button data-track="신평 참고" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">신평 참고</button>
           <button data-track="자동차" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">자동차 (현대차·기아)</button>
           <button data-track="2차전지" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">2차전지 (LG엔솔·SK온)</button>
           <button data-track="롯데그룹" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">롯데그룹</button>
@@ -384,174 +384,184 @@
     let SAMPLE_ITEMS = [
       {
         id: 'cb-01',
-        hoursAgo: 14,
-        publishedAt: '2026-12-19 17:20',
-        source: 'NICE신용평가 (샘플)',
-        track: '롯데그룹',
-        entities: ['롯데케미칼', '롯데지주', '롯데물산'],
-        eventType: '등급·유동성',
-        creditDirection: '부정',
-        score: 5,
-        headline: '롯데케미칼 재무구조 개선 지연, 그룹 핵심 계열사 모니터링 강화',
-        summary: [
-          '범용 석유화학 스프레드 회복이 당초 예상보다 지연되면서 영업적자 축소 속도가 완만하다는 스페셜 코멘트가 게시되었습니다.',
-          '자체 자산매각 및 투자 축소 이행 여부를 중심으로 롯데지주·롯데물산 등 핵심 계열사로의 통합신용도 전이 가능성을 점검할 필요가 있습니다.'
-        ],
-        groupSpilloverNote: '롯데케미칼 신용도 변동 시 지주(롯데지주) 및 지원주체 계열사 전반의 등급 전망에 동반 영향 가능',
-        llmReason: '향후 12~24개월 내 현금흐름, 순차입금/EBITDA, 그룹 통합신용도 및 유사시 지원가능성에 직접 연결되는 1차 신평사 코멘트입니다.',
-        url: 'https://www.nicerating.com'
-      },
-      {
-        id: 'cb-02',
-        hoursAgo: 18,
-        publishedAt: '2026-12-19 13:10',
-        source: 'DART 전자공시 (샘플)',
+        hoursAgo: 12,
+        publishedAt: '2026-12-19 17:42',
+        publishedLabel: '12/19 17:42 (12시간 전)',
+        sourceType: 'DART 공시',
+        source: 'DART 전자공시',
+        originalTitle: '[SK온] 주요사항보고서(만기 도래 외화사채 차환 및 차입금 구조 개편 결정)',
         track: '2차전지',
         entities: ['SK온'],
-        eventType: '재무·자금조달',
+        eventType: '재무·차환',
         creditDirection: '중립',
         score: 5,
-        headline: 'SK온, 만기 도래 차입금 차환 목적 자금조달 구조 확정 공시',
+        headline: 'SK온, 만기 도래 단기·외화 차입금 장기 차환 구조 확정',
         summary: [
-          '단기 차입금 및 외화 채권 차환을 위한 장기 조달 전환 계획이 공시되며 단기 유동성 부담은 일정 부분 완화되었습니다.',
-          '다만 북미 합작공장 가동률과 고정비 부담을 감안할 때 이자보상능력 회복 시점에 대한 지속적인 추적이 필요합니다.'
+          '단기성 차입금 및 외화 채권 만기 대응을 위해 장기 조달 및 금융조건 개편을 결정했다는 공시가 접수되었습니다.',
+          '당장의 유동성 경색 우려는 완화되지만, 신규 조달금리 수준과 연간 금융비용 증가 폭을 함께 점검해야 합니다.',
+          '북미 합작공장 가동률 회복 및 영업현금흐름(EBITDA) 흑자 전환 시점이 향후 신용도 방어의 핵심 변수입니다.'
         ],
-        groupSpilloverNote: '모회사 계열의 재무지원 여력 및 추가 자본확충 여부 연계 모니터링 필요',
-        llmReason: '대규모 차환·자본구조 변동 공시로 유동성 대응력과 금융비용 추이에 직접 영향을 미칩니다.',
+        groupSpilloverNote: '모회사·계열사 지급보증 및 추가 자본확충 여력 연계 확인 필요',
+        llmReason: '유동성·차입 만기구조·금융비용을 직접 바꾸는 1차 DART 공시로 신용평가 최우선 모니터링 대상입니다.',
         url: 'https://dart.fss.or.kr'
       },
       {
+        id: 'cb-02',
+        hoursAgo: 15,
+        publishedAt: '2026-12-19 15:10',
+        publishedLabel: '12/19 15:10 (15시간 전)',
+        sourceType: '기사',
+        source: '마켓인(샘플)',
+        originalTitle: '롯데케미칼 비핵심 해외 자회사 지분 매각 재추진… 그룹 현금확보 총력',
+        track: '롯데그룹',
+        entities: ['롯데케미칼', '롯데지주', '롯데물산'],
+        eventType: '자산·유동성',
+        creditDirection: '중립',
+        score: 5,
+        headline: '롯데케미칼, 비핵심 자산매각 재추진으로 현금 유입 및 차입 축소 시도',
+        summary: [
+          '석유화학 본업 스프레드 부진이 이어지는 가운데 비핵심 해외 자회사 지분 및 저효율 자산 매각 협상이 재개된 것으로 보도되었습니다.',
+          '실제 거래 종결(클로징) 시 순차입금 축소와 기한이익·재무약정 여력 확보에 긍정적으로 작용할 수 있습니다.',
+          '매각 지연 또는 기대 이하 가격 체결 시 롯데지주·롯데물산 등 그룹 핵심 계열사로의 통합신용도 하방 압력이 재부각될 수 있습니다.'
+        ],
+        groupSpilloverNote: '롯데케미칼 자구안 이행 성과가 롯데지주·롯데캐피탈·롯데렌탈 등 그룹 전반의 지원부담과 직결',
+        llmReason: '신평사 등급 조치 이전에 시장에서 먼저 포착되는 그룹 유동성·자산매각 기사입니다.',
+        url: 'https://marketin.edaily.co.kr'
+      },
+      {
         id: 'cb-03',
-        hoursAgo: 21,
-        publishedAt: '2026-12-19 10:05',
-        source: '한국기업평가 (샘플)',
+        hoursAgo: 19,
+        publishedAt: '2026-12-19 11:05',
+        publishedLabel: '12/19 11:05 (19시간 전)',
+        sourceType: '기사',
+        source: '한국경제(샘플)',
+        originalTitle: '편의점 업계 점포 효율화 비용 확대… 하위권 부채비율 200~400%대 부담 지속',
         track: '유통업',
         entities: ['코리아세븐', '이마트24', 'GS리테일', 'BGF리테일'],
-        eventType: '업황·양극화',
+        eventType: '실적·재무비율',
         creditDirection: '부정',
         score: 4,
-        headline: '편의점 업태 내 상위·하위권 부채비율 및 수익성 K자 양극화 심화',
+        headline: '편의점 하위권 점포 구조조정 비용·임차부채 부담으로 양극화 심화',
         summary: [
-          '상위권(GS리테일·BGF리테일)의 안정적 현금창출과 달리, 하위권(코리아세븐·이마트24)은 점포 효율화 비용과 임차부채 부담으로 재무레버리지가 높은 수준을 지속하고 있습니다.',
-          '부진 점포 폐점 속도와 자체 PB/물류 효율화 성과에 따라 등급 하방 압력이 차별화될 전망입니다.'
+          '상위권(GS리테일·BGF리테일)이 안정적 영업현금흐름을 유지하는 반면, 하위권(코리아세븐·이마트24)은 부실 점포 정리와 임차료 고정비로 높은 부채비율 부담을 겪고 있습니다.',
+          '연말·연초 재계약 시즌에 폐점 비용과 운전자본 변동이 겹치며 영업적자 축소 속도가 핵심 관전 포인트입니다.',
+          '모그룹(롯데·신세계)의 유통 부문 자금 지원 여력 및 비핵심 자산 활용 여부도 함께 추적할 필요가 있습니다.'
         ],
         groupSpilloverNote: '코리아세븐(롯데그룹), 이마트24(신세계그룹) 등 그룹 유통 계열의 재무부담 점검 필요',
-        llmReason: '등급보유 유통사 전반의 부채비율·수익성·등급 방향성 비교를 담은 섹터 리포트입니다.',
-        url: 'https://www.korearatings.com'
+        llmReason: '등급보유 유통사의 업태 내 부채비율 격차와 구조조정 비용을 다룬 핵심 기사입니다.',
+        url: 'https://www.hankyung.com'
       },
       {
         id: 'cb-04',
-        hoursAgo: 29,
+        hoursAgo: 26,
         publishedAt: '2026-12-18 19:40',
-        source: '주요 경제지 (샘플)',
+        publishedLabel: '12/18 19:40 (26시간 전)',
+        sourceType: '기사',
+        source: '매일경제(샘플)',
+        originalTitle: '북미 수입차 관세·EV 보조금 조정안 논의… 국내 완성차 수익성 영향 점검',
         track: '자동차',
         entities: ['현대차', '기아'],
         eventType: '정책·규제',
         creditDirection: '부정',
         score: 4,
-        headline: '북미 완성차 관세·친환경차 인센티브 정책 변동성 확대 우려',
+        headline: '북미 관세·친환경차 인센티브 정책 변동성 확대에 따른 마진 압박 우려',
         summary: [
-          '주요 수출 시장의 관세 부과 가능성 및 인센티브 축소 논의가 이어지며 완성차 업체의 영업이익률 방어력이 핵심 변수로 부상했습니다.',
-          '현대차·기아의 현지 생산 비중 확대 및 하이브리드 믹스 개선을 통한 현금흐름 완충 여력을 점검해야 합니다.'
+          '수출 비중이 높은 북미 시장의 관세 부과 및 친환경차 보조금 축소 가능성이 거론되며 완성차 업체의 영업이익률 방어력이 주목받고 있습니다.',
+          '현대차·기아는 현지 공장 가동 확대와 하이브리드 판매 믹스 개선을 통해 일정 부분 충격을 흡수할 수 있는 구조입니다.',
+          '관세 현실화 시 매출채권·재고 운전자본 증가와 연간 CAPEX·배당/자사주 재원 배분 변화 여부를 점검해야 합니다.'
         ],
         groupSpilloverNote: null,
-        llmReason: '매출 비중이 큰 북미 시장의 규제·관세 변수는 12개월 이상 영업이익과 FCF에 실질적 영향을 미칩니다.',
-        url: 'https://www.kisrating.com'
+        llmReason: '핵심 수출 시장의 규제·관세 변수는 12~24개월 현금창출력과 이익 변동성에 직접 영향을 미칩니다.',
+        url: 'https://www.mk.co.kr'
       },
       {
         id: 'cb-05',
-        hoursAgo: 33,
-        publishedAt: '2026-12-18 15:30',
-        source: '한국신용평가 (샘플)',
-        track: '신평 업권',
-        entities: ['신평 3사 공통', '금융당국'],
-        eventType: '방법론·제도',
-        creditDirection: '중립',
-        score: 4,
-        headline: '제조·유통업 리스부채 조정지표 및 현금흐름 스트레스 테스트 기준 점검',
-        summary: [
-          '오프라인 유통사 및 대규모 설비투자 기업의 리스부채 실질 상환부담을 정교화하는 평가 기준 보완 논의가 공유되었습니다.',
-          '기존 신용등급을 보유한 유통사 전반의 조정 순차입금/EBITDA 지표 산정에 영향을 줄 수 있습니다.'
-        ],
-        groupSpilloverNote: null,
-        llmReason: '신평 업권 공통의 평가방법론·제도 변화로 커버리지 기업 전반에 적용되는 핵심 정보입니다.',
-        url: 'https://www.kisrating.com'
-      },
-      {
-        id: 'cb-06',
-        hoursAgo: 38,
-        publishedAt: '2026-12-18 11:15',
-        source: 'DART 전자공시 (샘플)',
+        hoursAgo: 31,
+        publishedAt: '2026-12-18 14:25',
+        publishedLabel: '12/18 14:25 (31시간 전)',
+        sourceType: 'DART 공시',
+        source: 'DART 전자공시',
+        originalTitle: '[LG에너지솔루션] 단일판매·공급계약체결(북미 전력망 ESS용 배터리)',
         track: '2차전지',
         entities: ['LG에너지솔루션'],
         eventType: '수주·CAPEX',
         creditDirection: '긍정',
         score: 4,
-        headline: 'LG엔솔, ESS용 배터리 장기 공급계약 체결 및 투자 속도 조절 병행',
+        headline: 'LG엔솔, 북미 전력망향 ESS 장기 공급계약 신규 공시 및 증설 속도 조절',
         summary: [
-          '북미 전력망향 에너지저장장치(ESS) 장기 공급계약이 신규 공시되며 EV 수요 둔화 구간에서의 포트폴리오 다각화 효과가 확인되었습니다.',
-          '신규 증설 속도 조절을 통해 연간 CAPEX 부담을 통제하며 잉여현금흐름 개선에 기여할 것으로 평가됩니다.'
+          'EV 수요 둔화 구간에서 전력망용 ESS 장기 공급계약을 체결하며 매출 다각화와 공장 가동률 보완 효과가 확인되었습니다.',
+          '신규 EV 라인 투자 속도를 유연하게 조절해 연간 CAPEX 현금 유출을 통제하는 기조가 병행되고 있습니다.',
+          '향후 계약 조건(판가 연동·선수금 비중)과 북미 생산 세액공제(AMPC) 수령 지속성이 잉여현금흐름 개선 폭을 좌우합니다.'
         ],
         groupSpilloverNote: null,
-        llmReason: '신규 장기 수주와 CAPEX 통제 발표는 사업안정성 및 향후 현금흐름 방어력에 긍정적입니다.',
+        llmReason: '대규모 장기 수주와 투자 조절을 동시에 확인시켜 주는 1차 공시로 사업안정성·현금흐름에 긍정적입니다.',
         url: 'https://dart.fss.or.kr'
       },
       {
-        id: 'cb-07',
-        hoursAgo: 44,
-        publishedAt: '2026-12-18 09:00',
-        source: 'DART 전자공시 (샘플)',
+        id: 'cb-06',
+        hoursAgo: 37,
+        publishedAt: '2026-12-18 09:15',
+        publishedLabel: '12/18 09:15 (37시간 전)',
+        sourceType: 'DART 공시',
+        source: 'DART 전자공시',
+        originalTitle: '[롯데쇼핑] 유형자산 양도 결정(비핵심 점포 부동산 매각·유동화)',
         track: '롯데그룹',
         entities: ['롯데쇼핑', '롯데하이마트'],
         eventType: '자산·구조조정',
         creditDirection: '긍정',
         score: 3,
-        headline: '롯데쇼핑, 비핵심 점포 자산유동화 및 온라인 적자 축소 추세 확인',
+        headline: '롯데쇼핑, 비핵심 점포 부동산 유동화 공시로 단기 차입 상환 재원 확보',
         summary: [
-          '비핵심 부동산 유동화 진행 상황에 따라 단기 차입금 상환 재원이 확보될 전망입니다.',
-          '다만 롯데하이마트 등 가전 양판점 부문의 외형 축소 방어 여부는 추가 관찰이 필요합니다.'
+          '유휴·비핵심 부동산 처분을 통해 현금을 유입시키고 차입금 상환 및 이자비용 절감에 활용하는 자산 효율화 공시입니다.',
+          '백화점 본업의 현금창출력은 양호하나, 연결 종속회사(롯데하이마트 등)의 외형 축소 방어 여부는 추가 관찰이 필요합니다.'
         ],
-        groupSpilloverNote: '그룹 유통부문 차입 축소 및 자산 효율화 기조 연계 모니터링',
-        llmReason: '유통업 자산매각·유동화 관련 공시로 차입금 감소 및 재무안정성 지표 개선에 참고 가치가 있습니다.',
+        groupSpilloverNote: '그룹 유통 부문 차입 축소 및 유동성 보강 기조 연계 모니터링',
+        llmReason: '실제 현금 유입 규모가 수반되는 유통사 자산매각 공시입니다.',
         url: 'https://dart.fss.or.kr'
       },
       {
-        id: 'cb-08',
-        hoursAgo: 60,
+        id: 'cb-07',
+        hoursAgo: 42,
         publishedAt: '2026-12-17 18:10',
-        source: '유통산업동향 (샘플)',
+        publishedLabel: '12/17 18:10 (42시간 전)',
+        sourceType: '기사',
+        source: '서울경제(샘플)',
+        originalTitle: '주요 백화점·마트 연말 기존점 매출 동향… 업태별 회복 온도차 뚜렷',
         track: '유통업',
         entities: ['신세계', '이마트', '현대백화점'],
-        eventType: '업황·실적',
+        eventType: '업황·매출',
         creditDirection: '중립',
         score: 3,
-        headline: '주요 백화점·대형마트 12월 중순 기존점 신장률 점검',
+        headline: '12월 백화점 완만한 플러스 vs 대형마트 보합… 업태별 매출 온도차 지속',
         summary: [
-          '명품·패션 중심 백화점은 완만한 플러스 성장을 이어갔으나, 대형마트는 의무휴업 및 온라인 경쟁으로 보합권에 머물렀습니다.',
-          '4분기 성수기 매출이 재고자산 회전율과 단기 운전자본에 미치는 영향을 확인할 수 있는 지표입니다.'
+          '고단가 명품·패션 비중이 높은 백화점은 플러스 성장을 이어갔지만, 대형마트는 온라인 경쟁과 필수재 가격 민감도로 보합권에 머물렀습니다.',
+          '4분기 성수기 매출 흐름이 재고자산 회전율과 단기 운전자본 부담에 미치는 영향을 가늠할 수 있는 기사입니다.'
         ],
         groupSpilloverNote: null,
-        llmReason: '등급보유 유통사의 단기 영업현금흐름을 가늠하는 업황 통계입니다.',
-        url: 'https://www.korearatings.com'
+        llmReason: '등급보유 유통사의 분기 영업현금흐름을 선행 추정하는 업황 기사입니다.',
+        url: 'https://www.sedaily.com'
       },
       {
-        id: 'cb-09',
-        hoursAgo: 66,
-        publishedAt: '2026-12-17 14:20',
-        source: 'NICE신용평가 (샘플)',
-        track: '자동차',
-        entities: ['현대차', '기아'],
-        eventType: '업황·지표',
-        creditDirection: '긍정',
+        id: 'cb-08',
+        hoursAgo: 46,
+        publishedAt: '2026-12-17 15:30',
+        publishedLabel: '12/17 15:30 (46시간 전)',
+        sourceType: '신평 참고',
+        source: '한국신용평가(샘플)',
+        originalTitle: '유통업 리스부채 실질 상환부담 반영 지표 보완 논의 코멘트',
+        track: '신평 참고',
+        entities: ['신평 3사 공통'],
+        eventType: '방법론·참고',
+        creditDirection: '중립',
         score: 3,
-        headline: '국내 완성차 글로벌 친환경차 도매 판매 비중 상승 지속',
+        headline: '[참고] 신평사, 오프라인 유통업 리스부채 조정지표 기준 보완 검토',
         summary: [
-          '하이브리드 모델 판매 호조가 전기차 성장 둔화를 상쇄하며 평균판매단가(ASP) 방어에 기여하고 있습니다.',
-          '탄탄한 영업현금흐름을 바탕으로 대규모 R&D 및 주주환원 부담을 안정적으로 흡수 중인 것으로 파악됩니다.'
+          '임차 비중이 높은 오프라인 유통사의 실질 상환부담을 정교화하는 평가 기준 보완 논의가 공유되었습니다.',
+          '기사·공시 선행 이슈에 비해 즉각적인 이벤트성은 낮으나, 정기평가 시 조정 순차입금/EBITDA 산정에 참고할 만합니다.'
         ],
         groupSpilloverNote: null,
-        llmReason: '완성차 업황 핵심 지표로 신용등급 방어력을 뒷받침하는 참고 리포트입니다.',
-        url: 'https://www.nicerating.com'
+        llmReason: '신평사 리포트는 보조 참고용으로 분리해 3점 처리했습니다.',
+        url: 'https://www.kisrating.com'
       }
     ];
 
@@ -745,6 +755,8 @@
         })
         .sort((a, b) => {
           if (b.score !== a.score) return b.score - a.score;
+          const rank = (x) => (x.sourceType === 'DART 공시' ? 3 : (x.sourceType === '기사' ? 2 : 1));
+          if (rank(b) !== rank(a)) return rank(b) - rank(a);
           const aSp = a.groupSpilloverNote ? 1 : 0;
           const bSp = b.groupSpilloverNote ? 1 : 0;
           if (bSp !== aSp) return bSp - aSp;
@@ -781,10 +793,16 @@
       return 'bg-slate-100 text-slate-600';
     }
 
+    function sourceTypeBadgeClass(st) {
+      if (st === 'DART 공시') return 'bg-emerald-600 text-white';
+      if (st === '기사') return 'bg-sky-600 text-white';
+      return 'bg-slate-600 text-white';
+    }
+
     function renderBriefingList() {
       const items = getFilteredItems();
       const container = document.getElementById('briefingList');
-      document.getElementById('resultCountLabel').textContent = `총 ${items.length}건의 신용 이슈가 표시됩니다`;
+      document.getElementById('resultCountLabel').textContent = `총 ${items.length}건 (공시·기사 우선 정렬)`;
 
       if (items.length === 0) {
         container.innerHTML = `
@@ -800,27 +818,38 @@
       container.innerHTML = items.map(item => {
         const isBookmarked = state.bookmarks.includes(item.id);
         const isPlayingThis = activeId === item.id && state.isPlaying;
+        const sType = item.sourceType || (item.source && item.source.includes('DART') ? 'DART 공시' : (item.source && item.source.includes('신용평가') || item.source && item.source.includes('기업평가') ? '신평 참고' : '기사'));
+        const pubLabel = item.publishedLabel || `${item.publishedAt} (${item.hoursAgo}시간 전)`;
         return `
           <article data-id="${item.id}" class="brief-card bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm hover:border-slate-300 transition-all cursor-pointer ${isPlayingThis ? 'card-active-audio' : ''}">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <!-- Clear Source & Published Timestamp Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${sourceTypeBadgeClass(sType)}">${sType}</span>
+                <span class="text-xs font-semibold text-slate-800">${item.source}</span>
+                <span class="text-slate-300">|</span>
+                <span class="text-[11px] font-medium text-slate-500">게시: ${pubLabel}</span>
+              </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${scoreBadgeClass(item.score)}">${scoreLabel(item.score)}</span>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${directionBadgeClass(item.creditDirection)}">신용 ${item.creditDirection}</span>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-100">${item.track}</span>
-                <span class="text-[11px] font-medium text-slate-500">${item.eventType}</span>
-                ${item.groupSpilloverNote ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">계열사 전이 주의</span>` : ''}
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <span>${item.source}</span>
-                <span>·</span>
-                <span>${item.publishedAt}</span>
               </div>
             </div>
 
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-2">${item.headline}</h3>
+            <!-- Tags -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-100">${item.track}</span>
+              <span class="text-[11px] font-medium text-slate-500">${item.eventType}</span>
+              ${item.groupSpilloverNote ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">계열사 전이 주의</span>` : ''}
+            </div>
 
-            <ul class="space-y-1 text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
-              ${item.summary.map(line => `<li class="flex gap-2"><span class="text-slate-300 shrink-0">•</span><span>${line}</span></li>`).join('')}
+            <!-- Headline & Original Title -->
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-1.5">${item.headline}</h3>
+            ${item.originalTitle ? `<p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-100 rounded-md px-2.5 py-1 mb-2.5">원문: ${item.originalTitle}</p>` : ''}
+
+            <!-- Detailed Summary Points -->
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+              ${item.summary.map(line => `<li class="flex gap-2"><span class="text-sky-500 font-bold shrink-0">•</span><span>${line}</span></li>`).join('')}
             </ul>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
@@ -828,6 +857,7 @@
                 ${item.entities.map(ent => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">#${ent}</span>`).join('')}
               </div>
               <div class="flex items-center gap-1.5">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="card-link-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-sky-700 whitespace-nowrap">원문 ↗</a>
                 <button data-play-id="${item.id}" class="card-play-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${isPlayingThis ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} transition-colors">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                   <span>${isPlayingThis ? '읽는 중' : '듣기'}</span>
@@ -845,7 +875,7 @@
 
       container.querySelectorAll('.brief-card').forEach(card => {
         card.addEventListener('click', (e) => {
-          if (e.target.closest('.card-play-btn') || e.target.closest('.card-bm-btn')) return;
+          if (e.target.closest('.card-play-btn') || e.target.closest('.card-bm-btn') || e.target.closest('.card-link-btn')) return;
           openDetailModal(card.dataset.id);
         });
       });
@@ -1018,11 +1048,13 @@
     // ------------------------------------------------------------------
     function buildItemSpeechText(item, idx, total) {
       const orderPrefix = total > 1 ? `${idx + 1}번째 소식입니다. ` : '';
+      const pubTime = item.publishedAt ? item.publishedAt.slice(5, 16) : '';
+      const srcIntro = `${pubTime ? pubTime + ' ' : ''}${item.source} 보도입니다. `;
       const spillover = item.groupSpilloverNote ? ` 계열사 전이 참고: ${item.groupSpilloverNote}.` : '';
       if (state.audioMode === 'headline') {
-        return `${orderPrefix}${item.track} 분야, ${item.score}점 ${item.creditDirection} 이슈. ${item.headline}.`;
+        return `${orderPrefix}${srcIntro}${item.track} ${item.score}점 ${item.creditDirection} 이슈. ${item.headline}.`;
       }
-      return `${orderPrefix}${item.track} 분야, ${item.score}점 ${item.creditDirection} 이슈입니다. ${item.headline}. ${item.summary.join(' ')}${spillover}`;
+      return `${orderPrefix}${srcIntro}${item.track} ${item.score}점 ${item.creditDirection} 이슈입니다. ${item.headline}. ${item.summary.join(' ')}${spillover}`;
     }
 
     function buildFullScript() {
