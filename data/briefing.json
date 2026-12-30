@@ -1,7 +1,600 @@
 {
-  "generatedAt": "2026.12.30 (Wed) 19:22 KST",
+  "generatedAt": "2026.12.30 (Wed) 19:54 KST",
   "windowHours": 48,
   "mode": "live",
-  "items": [],
-  "filteredLogs": []
+  "items": [
+    {
+      "id": "cb-raw-04",
+      "hoursAgo": 1,
+      "publishedAt": "2026-12-30 18:13",
+      "publishedLabel": "12/30 18:13 (1시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "현대차·기아, 미국 '엔진결함' 1,065억원 합의 - 한국일보",
+      "source": "한국일보",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "현대차·기아, 미국 '엔진결함' 1,065억원 합의 - 한국일보",
+      "summary": [
+        "현대차·기아, 미국 '엔진결함' 1,065억원 합의&nbsp;&nbsp;한국일보"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5mXy1hbk96NXBVSDhQNFBTRjhVeDd5RFRXOVI1VmN3VEtWNnhFdWctX3FQaEVuYW1BQzEzbExDekJ5aXlXekRjckhocm1jTlE4WkFJZmx3Zm5hYzlqbnZJNnVZV2hGNXRwcVVScmhn0gFzQVVfeXFMUFNnTkZ0RjAtQjJyNlJ6b0wxZ0VEcUdfaUc2U1BpdGEyRGE2WVNPQjg1ZGZSb2RtNjRHckZPbHRLeW9NdHhUYkFTemF0STFkTXRSdHVjM2hUSWpaVklkNkF3Nkx1YWwtWGtxSnU3Z0tvLUNfQQ?oc=5"
+    },
+    {
+      "id": "cb-raw-01",
+      "hoursAgo": 2,
+      "publishedAt": "2026-12-30 17:07",
+      "publishedLabel": "12/30 17:07 (2시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "현대차, 집단소송 한숨 돌렸지만 기아는 실패…해외 손배 리스크 여전 - ESG경제",
+      "source": "ESG경제",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "현대차, 집단소송 한숨 돌렸지만 기아는 실패…해외 손배 리스크 여전 - ESG경제",
+      "summary": [
+        "현대차, 집단소송 한숨 돌렸지만 기아는 실패…해외 손배 리스크 여전&nbsp;&nbsp;ESG경제"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE94cm9LRUR6WXNCOFdpQjlTTXRZbU90S0Y0UVdPWDVleXVNVHpCSWFucjM4Z2xzNmJfOHBYNjY4OV9ya3o3R1hUOE1iLWR0VXpsSjhIajdVMGROeTVILXRnVkJZaEJydWZNOU5INA?oc=5"
+    },
+    {
+      "id": "cb-raw-18",
+      "hoursAgo": 2,
+      "publishedAt": "2026-12-30 17:47",
+      "publishedLabel": "12/30 17:47 (2시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "에코프로비엠 10조 계약 1.5조로 뚝…SK온 납품 84% 줄었다 - 리드경제",
+      "source": "리드경제",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "에코프로비엠 10조 계약 1.5조로 뚝…SK온 납품 84% 줄었다 - 리드경제",
+      "summary": [
+        "에코프로비엠 10조 계약 1.5조로 뚝…SK온 납품 84% 줄었다&nbsp;&nbsp;리드경제"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1uYnp4c3hEQV9lTElYOGxxaHpoMWdOSGhHN0FmbHZPVk9nRlpnNHlXLWdHYVppSXBjT3lhZUZzLUphRVBqLXhXaktHMDVLS2dkTTR3U2xvUHkzMTlKM25JX2NBT2lKOEdwd1BWNEpGb1U?oc=5"
+    },
+    {
+      "id": "cb-raw-22",
+      "hoursAgo": 2,
+      "publishedAt": "2026-12-30 17:01",
+      "publishedLabel": "12/30 17:01 (2시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "LG에너지솔루션 김동명 북미 ESS 주도권 잡나, 미국의 중국산 견제에 중국 수출환급 폐지까지 - 허프포스트코리아",
+      "source": "허프포스트코리아",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "LG에너지솔루션 김동명 북미 ESS 주도권 잡나, 미국의 중국산 견제에 중국 수출환급 폐지까지 - 허프포스트코리아",
+      "summary": [
+        "LG에너지솔루션 김동명 북미 ESS 주도권 잡나, 미국의 중국산 견제에 중국 수출환급 폐지까지&nbsp;&nbsp;허프포스트코리아"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBnc1MxOFF0bEFtYVBPNmVva2luVWowejJWR0U5cVNYTnB0ZUU1WFo1bnVQQThOa0VBMmNacTMycmNBYXdXbjFsUnd4NklfbTgzTzhsRzVIVQ?oc=5"
+    },
+    {
+      "id": "cb-raw-15",
+      "hoursAgo": 3,
+      "publishedAt": "2026-12-30 16:01",
+      "publishedLabel": "12/30 16:01 (3시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "'엔진 결함' 현대차·기아, 美 50개주 등과 1000억원대 합의 - 월요신문",
+      "source": "월요신문",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "'엔진 결함' 현대차·기아, 美 50개주 등과 1000억원대 합의 - 월요신문",
+      "summary": [
+        "'엔진 결함' 현대차·기아, 美 50개주 등과 1000억원대 합의&nbsp;&nbsp;월요신문"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Cc053ZWlBemlpZHBWR2U5SEtsNk5zS0VkM3pWcl95eHhrRUdKZ2xULXhGS0lvT0Vxa1l2bzR3MTRJcGdRMEVoWEh5M2RBUllHRVd3RUw5UEdNWTFMSEpjSTR1Mm1jRUJnWHc?oc=5"
+    },
+    {
+      "id": "cb-raw-17",
+      "hoursAgo": 3,
+      "publishedAt": "2026-12-30 16:31",
+      "publishedLabel": "12/30 16:31 (3시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "SK온, 셀 넘어 배터리팩으로 사업 확대…中 창저우에 80억원 투자 - 이코노미트리뷴",
+      "source": "이코노미트리뷴",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "SK온, 셀 넘어 배터리팩으로 사업 확대…中 창저우에 80억원 투자 - 이코노미트리뷴",
+      "summary": [
+        "SK온, 셀 넘어 배터리팩으로 사업 확대…中 창저우에 80억원 투자&nbsp;&nbsp;이코노미트리뷴"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1fVFJUMUZTT3hIbHFvRE1pc0JBNlpDZFdjcjZpcnBfUHpxLVgtd2VfcXVaejFoRmxTc0ZXTXR2RW9UakRuTXVETC0zZHJZYVMzck5qeXZwNVQ2NnVCODdfb0Y1VVBBUXRYeWF6eWJLaDRCVlJ0enRB?oc=5"
+    },
+    {
+      "id": "cb-raw-11",
+      "hoursAgo": 4,
+      "publishedAt": "2026-12-30 15:05",
+      "publishedLabel": "12/30 15:05 (4시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "비지트, 현대차증권 시리즈A 후속투자 유치…내년 매출 200억 원 목표 - 위런치",
+      "source": "위런치",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "비지트, 현대차증권 시리즈A 후속투자 유치…내년 매출 200억 원 목표 - 위런치",
+      "summary": [
+        "비지트, 현대차증권 시리즈A 후속투자 유치…내년 매출 200억 원 목표&nbsp;&nbsp;위런치"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5GbFhtekJNNGdaZGJlWWdGQ3NybUdNOXpHa2ZCSzlqN3RJUnd6a1BGM0NsSnhneVdDV1lvX0VrSExZOVBaT0wxRVl0LS14MEJLRXRWaEJrNXBxQVBUMlZJNUhvUFo?oc=5"
+    },
+    {
+      "id": "cb-raw-03",
+      "hoursAgo": 5,
+      "publishedAt": "2026-12-30 14:32",
+      "publishedLabel": "12/30 14:32 (5시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "현대차·기아, 미 50개 주정부·워싱턴DC와 ‘엔진결함’ 소송 1000억대 합의 - 메디컬투데이",
+      "source": "메디컬투데이",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "현대차·기아, 미 50개 주정부·워싱턴DC와 ‘엔진결함’ 소송 1000억대 합의 - 메디컬투데이",
+      "summary": [
+        "현대차·기아, 미 50개 주정부·워싱턴DC와 ‘엔진결함’ 소송 1000억대 합의&nbsp;&nbsp;메디컬투데이"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kWDIycFQ5QjdyMlIwU2JCQktXdXV5ZWxqUi1tXzZiZTgxWTh6NC01eDZleTJxSEM1UkFuYzNLT2NybVBseHNnbzd4M1p6QjRWbU8wRENmaGI0MUFHSTRULUJpTG03QTB5LUYwaw?oc=5"
+    },
+    {
+      "id": "cb-raw-20",
+      "hoursAgo": 5,
+      "publishedAt": "2026-12-30 14:09",
+      "publishedLabel": "12/30 14:09 (5시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "LG엔솔·삼성SDI, 4Q 흑자 전환 이어 내년에도 고속 성장…ESS 수요 급증에 성장세 지속 - 뉴시스",
+      "source": "뉴시스",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "LG엔솔·삼성SDI, 4Q 흑자 전환 이어 내년에도 고속 성장…ESS 수요 급증에 성장세 지속 - 뉴시스",
+      "summary": [
+        "LG엔솔·삼성SDI, 4Q 흑자 전환 이어 내년에도 고속 성장…ESS 수요 급증에 성장세 지속&nbsp;&nbsp;뉴시스"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBkX1ZUM0cyTXVhajJ2TXF5SnlSckhMOGMwakhWZWEydEF5STk5M1dxdWNYU3VXUzYzX3A5eVNJNWdfTlFNSmFTel9ncmlwSmphdGRCWjRXTFh6RlJQUjRUVw?oc=5"
+    },
+    {
+      "id": "cb-raw-02",
+      "hoursAgo": 6,
+      "publishedAt": "2026-12-30 13:50",
+      "publishedLabel": "12/30 13:50 (6시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "美서 ‘늑장 리콜’ 논란 현대차·기아, 주정부와 1068억원 지급 합의 - 동아일보",
+      "source": "동아일보",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "美서 ‘늑장 리콜’ 논란 현대차·기아, 주정부와 1068억원 지급 합의 - 동아일보",
+      "summary": [
+        "美서 ‘늑장 리콜’ 논란 현대차·기아, 주정부와 1068억원 지급 합의&nbsp;&nbsp;동아일보"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE85MzdDeEpqRXhQRF9EOFBhbllEamZxY050emdKbW9NM3V4ODMtY0hyS2pNYkV0ZWtURS1MRE02UHRDcHdmMDRncnlzUmZGdjV6VzYtaWNlMUNkRUlRUHJtWlFnWHdveXlNZTdiNGhydG1IVDNtalHSAWZBVV95cUxNcXlSUVpqSVloVmNEazEzc0JHNWF3NUpINnJZaWZpZzRSVEJCUUFNbUVxNHdUbVdsZHcxeWF3WDZ4VFdESlVqWjRKbTFGUzVQLTJQWWFxb05FcjZjWktrUDVxdlFTYlE?oc=5"
+    },
+    {
+      "id": "cb-raw-09",
+      "hoursAgo": 6,
+      "publishedAt": "2026-12-30 13:39",
+      "publishedLabel": "12/30 13:39 (6시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "베트남 자동차 리콜 크게 감소..현대차 전체 물량의 41% 차지하며 1위 - 파이낸셜뉴스",
+      "source": "파이낸셜뉴스",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "베트남 자동차 리콜 크게 감소..현대차 전체 물량의 41% 차지하며 1위 - 파이낸셜뉴스",
+      "summary": [
+        "베트남 자동차 리콜 크게 감소..현대차 전체 물량의 41% 차지하며 1위&nbsp;&nbsp;파이낸셜뉴스"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE02cVgyZ21UeWN2M0dhWjVLTmF3N2tJUnlLLU9IVFJpbldLVmlxRFF6UjF6aC1pMXFkNHRsVUZWVVY1NHRKS0VEYmowaDN2WEl3cjU5TGxzakZ4UQ?oc=5"
+    },
+    {
+      "id": "cb-raw-21",
+      "hoursAgo": 6,
+      "publishedAt": "2026-12-30 12:59",
+      "publishedLabel": "12/30 12:59 (6시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "계열사 품고 흑자 낸 SK온 - TradingView",
+      "source": "TradingView",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "계열사 품고 흑자 낸 SK온 - TradingView",
+      "summary": [
+        "계열사 품고 흑자 낸 SK온&nbsp;&nbsp;TradingView"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90MzF6aEREWVB4NGJDeXBEbVE0VmVSbzZXMjZiVDZzdEdrTFI3bUtPanB1ZXFsM3hDZGwzSDVVM0QwamUyVjNUNTlzMGxJdkVHRXhaSmRLc19ZZDAyT1pCZkR4VHFpQ2Zq?oc=5"
+    },
+    {
+      "id": "cb-raw-13",
+      "hoursAgo": 7,
+      "publishedAt": "2026-12-30 12:39",
+      "publishedLabel": "12/30 12:39 (7시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "현대차·기아, 美 리콜 지연 논란에 8000만 달러 합의 - 민주신문",
+      "source": "민주신문",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "현대차·기아, 美 리콜 지연 논란에 8000만 달러 합의 - 민주신문",
+      "summary": [
+        "현대차·기아, 美 리콜 지연 논란에 8000만 달러 합의&nbsp;&nbsp;민주신문"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5jbUM2Y0Q0TkZEbWJGYWRJcFc0R0w0OW5DNnZtUi0wMlhOU253MTlkX1hycEZhdVFpXzZGMHRza3Nia29YMlV5LWV2aWEycm5OZGJhRWxjWG40YTNvUmU1LVB5UmRoVWfSAWtBVV95cUxQQXNnMlp3MmhyWmlWMmFhU2RZY2Zud2RTMVZzM05mZVhOUnh1bGVFbHRYdkRBZ3ZMTDIyZjRtVVN3Y0ZzYldtdUZTSmxzNHpkWkpqbjFXTnZHWDk5cEtQeWVFbFNJaExmSllHSQ?oc=5"
+    },
+    {
+      "id": "cb-raw-05",
+      "hoursAgo": 8,
+      "publishedAt": "2026-12-30 11:19",
+      "publishedLabel": "12/30 11:19 (8시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "엔진 화재·리콜 지연 분쟁…현대차·기아, 美서 1065억 합의 - 시사저널",
+      "source": "시사저널",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "엔진 화재·리콜 지연 분쟁…현대차·기아, 美서 1065억 합의 - 시사저널",
+      "summary": [
+        "엔진 화재·리콜 지연 분쟁…현대차·기아, 美서 1065억 합의&nbsp;&nbsp;시사저널"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9paE9PQ0ZoRkZvUGlRTkVjOFM2d3lVUkdicnI3aTM5bHVDNmVJblNKRDhod183bGpNSEYxUW5YMS1WQnVVRkd3QTF2RDhGSTZwYklKbTZ1cTU4bW9YQnRRRGhXRG4xMDBfY2FFRGJ3SdIBc0FVX3lxTFBQYXhrTlhNcjdLaGZoZEVmbEw5OUN6aUFKeDJHVGZSaDRLaFM2RFR5d1J5alZLLTBBV1BKVmlwTjlRekliVHBMQkNqYmJUaXVqZEhDZkpzLWxvV3VVU005N20wcm83ZUl4NDRtS3pIOFhUZWc?oc=5"
+    },
+    {
+      "id": "cb-raw-14",
+      "hoursAgo": 8,
+      "publishedAt": "2026-12-30 11:15",
+      "publishedLabel": "12/30 11:15 (8시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "현대차·기아, 美서 '엔진결함' 1천억 합의···품질 관리 과제 떠올라 - 뉴스핌",
+      "source": "뉴스핌",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "현대차·기아, 美서 '엔진결함' 1천억 합의···품질 관리 과제 떠올라 - 뉴스핌",
+      "summary": [
+        "현대차·기아, 美서 '엔진결함' 1천억 합의···품질 관리 과제 떠올라&nbsp;&nbsp;뉴스핌"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0yVjMyMTUyY09nM2xsbUdpUkRBRzlvQXJHWldsbmY1TTFJekRWbDdxWVZCVnZtWXhpZUZvdHJvN29aVmlKcW5CcGZkUUtPc0NzV3hMSlZ2bDFUYW1O?oc=5"
+    },
+    {
+      "id": "cb-raw-19",
+      "hoursAgo": 8,
+      "publishedAt": "2026-12-30 10:56",
+      "publishedLabel": "12/30 10:56 (8시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "[분석] LG엔솔, 매출 성장에도 누적 순손실…내년 수익성 회복 과제 - 전국매일신문",
+      "source": "전국매일신문",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "[분석] LG엔솔, 매출 성장에도 누적 순손실…내년 수익성 회복 과제 - 전국매일신문",
+      "summary": [
+        "[분석] LG엔솔, 매출 성장에도 누적 순손실…내년 수익성 회복 과제&nbsp;&nbsp;전국매일신문"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0wVW9OWVo4NnpIU3RfdE1Pdl9wU2ViNGpsZEdCbGlnLVdibDBDU1RjZlh4VVZVYXZtZGF6M3k4Zk1MVlFlTVpMQUhzZW9hemRHVk1waE5LNVI5a3hNekdmY0N5Zzc3dTZLcmZ5emJ3?oc=5"
+    },
+    {
+      "id": "cb-raw-23",
+      "hoursAgo": 8,
+      "publishedAt": "2026-12-30 11:10",
+      "publishedLabel": "12/30 11:10 (8시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "ESS로 반등 나선 K배터리…전기차 의존도 낮춘다 - 블로터",
+      "source": "블로터",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "ESS로 반등 나선 K배터리…전기차 의존도 낮춘다 - 블로터",
+      "summary": [
+        "ESS로 반등 나선 K배터리…전기차 의존도 낮춘다&nbsp;&nbsp;블로터"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03bVJScG53aTVvelp4T1I3aFlWVUxpTU9qTTRqY3l0LVkybDJUZjBRR1Y1dGhPaV9WQWdiR0Ftc3RWbG4zRkw3Z2dzTFlOSEZ6anVpdmloUXJhWGhnMVloOTBkSHJCNEJo0gFsQVVfeXFMUGl1ak9JNTFfeW9SeGQ1dHhROFBfM0R4WFNCV0JhS1J6UTlmT0NsalZMRTlnSTlMc29icmJpQzBETy04TmlBNmZob2l1Zk1LV2pXdThhMDJUZVpNUVN0YnZTQ183S1YyWW1PXzJv?oc=5"
+    },
+    {
+      "id": "cb-raw-07",
+      "hoursAgo": 9,
+      "publishedAt": "2026-12-30 10:38",
+      "publishedLabel": "12/30 10:38 (9시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "현대차·기아, 美 엔진 화재 리콜 지연에 1065억원 낸다 - 리드경제",
+      "source": "리드경제",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "현대차·기아, 美 엔진 화재 리콜 지연에 1065억원 낸다 - 리드경제",
+      "summary": [
+        "현대차·기아, 美 엔진 화재 리콜 지연에 1065억원 낸다&nbsp;&nbsp;리드경제"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE54UXpMU01nNmYtSHRqcEwwS2JJX2hpZ29XNTBURHhWYzRIRl9YeTdlSHI5QUt6Q1pmS21IWTZpRmZINUUwUV8yS1d2UTNyTTh1d1YwWnhrVHdvWktYcGJCekEwUzRQcTF0NEZzbllpakM?oc=5"
+    },
+    {
+      "id": "cb-raw-10",
+      "hoursAgo": 9,
+      "publishedAt": "2026-12-30 10:20",
+      "publishedLabel": "12/30 10:20 (9시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "'엔진결함 논란' 현대차·기아, 1천억 대 합의…\"위법 인정은 아냐\" [지금이뉴스] - YTN",
+      "source": "YTN",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "'엔진결함 논란' 현대차·기아, 1천억 대 합의…\"위법 인정은 아냐\" [지금이뉴스] - YTN",
+      "summary": [
+        "'엔진결함 논란' 현대차·기아, 1천억 대 합의…\"위법 인정은 아냐\" [지금이뉴스]&nbsp;&nbsp;YTN"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE16clVOSHFDYUtJMVJmVVA3NnRhaHNRMkhGdGswY0NSYkZZQjlXTlhCLTA0V29lUkZIV0lfYnJHaDVSN0ZyY3kwdENHOTBJblF5bFltanc2a18zRF9nb19tbHJRYkR4RVhCWnBfT08zbk5QanZsbkE?oc=5"
+    },
+    {
+      "id": "cb-raw-06",
+      "hoursAgo": 11,
+      "publishedAt": "2026-12-30 08:34",
+      "publishedLabel": "12/30 08:34 (11시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "현대차·기아, 美 엔진 결함 리콜 지연 논란...1천65억원에 합의 - M이코노미뉴스",
+      "source": "M이코노미뉴스",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "현대차·기아, 美 엔진 결함 리콜 지연 논란...1천65억원에 합의 - M이코노미뉴스",
+      "summary": [
+        "현대차·기아, 美 엔진 결함 리콜 지연 논란...1천65억원에 합의&nbsp;&nbsp;M이코노미뉴스"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1qM2tIbm5uN3JlTndha1lwNmlIRVVYQ0ZsXzBkNjlTSDQzbXZsQzBXT040ckRxU0k5Z0ZBdTA4LTNrNTlSYU80Z2xack4yVWRueW95aUR2QUNCOHR0dFNZbUVKaExCenc?oc=5"
+    },
+    {
+      "id": "cb-raw-08",
+      "hoursAgo": 11,
+      "publishedAt": "2026-12-30 08:15",
+      "publishedLabel": "12/30 08:15 (11시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "현대차·기아, 미 50개주·워싱턴DC와 '엔진결함' 1천억원 합의 - 연합뉴스",
+      "source": "연합뉴스",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "현대차·기아, 미 50개주·워싱턴DC와 '엔진결함' 1천억원 합의 - 연합뉴스",
+      "summary": [
+        "현대차·기아, 미 50개주·워싱턴DC와 '엔진결함' 1천억원 합의&nbsp;&nbsp;연합뉴스"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE53aHdYSUVNN3hCODBHWkJoTWxqaDc1clgwbUs0OXpCUjFlRmE0WmNmUDVJeXhhQmF3MUhHbkJqMGFtdWE2UWppYmNHdngzdWdleWl5T2trYnROdWPSAWBBVV95cUxPMjg1UURUSmRUSjVsRzkwOW9XRXpmbEkwQ1hUOTZFdEwwNXV1dDJXckJZWUlid3NvSVl4UDlweXhyZ3pLTklmTmVCdWRSZHhmRTdmV1hvS2lBNWNyYzkwX3g?oc=5"
+    },
+    {
+      "id": "cb-raw-12",
+      "hoursAgo": 11,
+      "publishedAt": "2026-12-30 08:37",
+      "publishedLabel": "12/30 08:37 (11시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "현대차·기아, ‘엔진 결함 리콜 지연’ 미 50개 주정부와 1천65억 원 합의 - https://www.sisaworld.kr/",
+      "source": "https://www.sisaworld.kr/",
+      "track": "자동차",
+      "entities": [
+        "자동차"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "현대차·기아, ‘엔진 결함 리콜 지연’ 미 50개 주정부와 1천65억 원 합의 - https://www.sisawor",
+      "summary": [
+        "현대차·기아, ‘엔진 결함 리콜 지연’ 미 50개 주정부와 1천65억 원 합의&nbsp;&nbsp;https://www.sisaworld.kr/"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5YOUJnWUJuUWEwWlRKWkRYbVpVdXozM19HT3prXzlBTE0taldDeTg0UnRpUG9FckJxRlN3YlB3ODlVM2VoZVpBc0NUR2tRcFVlYm0zN3lMRnVjT0NnenZpQ1JhVnB2RkRXdmc?oc=5"
+    },
+    {
+      "id": "cb-raw-16",
+      "hoursAgo": 11,
+      "publishedAt": "2026-12-30 08:52",
+      "publishedLabel": "12/30 08:52 (11시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "LG에너지솔루션, 4분기에 안겨줄 두 가지 선물은 - 연합인포맥스",
+      "source": "연합인포맥스",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "LG에너지솔루션, 4분기에 안겨줄 두 가지 선물은 - 연합인포맥스",
+      "summary": [
+        "LG에너지솔루션, 4분기에 안겨줄 두 가지 선물은&nbsp;&nbsp;연합인포맥스"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB5cTB3Zmk5dHhxVGdYNWdSVS15X2o4cElVU1ctaDhUOHVuT2xnTVE4cXhvU2NwOWxFaHpsaWNta1dHYzVVcDNZNFdKdEVUSVRhOV9aNExQQzh0c3R3RWRXWkFFYjdVZkVpWjI5a0RTMG0?oc=5"
+    },
+    {
+      "id": "cb-raw-25",
+      "hoursAgo": 28,
+      "publishedAt": "2026-12-29 15:53",
+      "publishedLabel": "12/29 15:53 (28시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "전기차 투자 늦춘 K배터리, ESS로 무게중심 옮긴다 - 글로벌이코노믹",
+      "source": "글로벌이코노믹",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "전기차 투자 늦춘 K배터리, ESS로 무게중심 옮긴다 - 글로벌이코노믹",
+      "summary": [
+        "전기차 투자 늦춘 K배터리, ESS로 무게중심 옮긴다&nbsp;&nbsp;글로벌이코노믹"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZGxIdGtfejY3S0FsWDFPMzRwTHJvM0o4SGpmNlgwWEl4SEhfMjV4LWVXUGZLNkJrUjJLNFowNmRsa0c0bGV0eUozXzFteXZVZ3FaM0dBQlMyQnNZQ3FUOFRlbmxEYVc4LXNMdUZKNWlRMVYyQUVvdWc1dXA1SmVEenlWaEE?oc=5"
+    },
+    {
+      "id": "cb-raw-24",
+      "hoursAgo": 34,
+      "publishedAt": "2026-12-29 09:35",
+      "publishedLabel": "12/29 09:35 (34시간 전)",
+      "sourceType": "기사",
+      "originalTitle": "SK온, 서산 2·3공장 시설투자 연기…8170억원 미집행 - IT조선",
+      "source": "IT조선",
+      "track": "2차전지",
+      "entities": [
+        "2차전지"
+      ],
+      "eventType": "자동수집",
+      "creditDirection": "중립",
+      "score": 3,
+      "headline": "SK온, 서산 2·3공장 시설투자 연기…8170억원 미집행 - IT조선",
+      "summary": [
+        "SK온, 서산 2·3공장 시설투자 연기…8170억원 미집행&nbsp;&nbsp;IT조선"
+      ],
+      "groupSpilloverNote": null,
+      "llmReason": "1차 필터를 통과한 최신 기사입니다.",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5oVkM0LXNNY2gxd3oxbHp3TUREQ2ZCQTNXQXpxMmZnQjFVVVh4cF9UT1ZFbDY4T09NYnFlWDVPN2JTTk9reEhmYWhqOV93cF9CdDd2RnFkbVVidHVTMXhJc1c5QnhGRlJvRl91aFZ0VjnSAXRBVV95cUxPNTl5VTE3WThvSG9UdzBVOVdra1VvcXlMbHZJeXNhUldDU0JKd0NqY3F0Y3ZxWDNrZUVSdkw2ZVpWZUJrdVdQei1CeGJ1TlpOY3VVckFLcnEyTG03QzlqSkxFT1dDMjdXblpaRlNfYURMLXJBUQ?oc=5"
+    }
+  ],
+  "filteredLogs": [
+    {
+      "id": "fl-dup-55",
+      "stage": "중복 제거",
+      "source": "TradingView",
+      "entity": "유통업",
+      "title": "\"이마트, 스타벅스 회복에 실적 기대감…목표가↑\"-키움 - TradingView",
+      "reason": "동일/유사 제목 기사 클러스터 중복 제거"
+    },
+    {
+      "id": "fl-dup-62",
+      "stage": "중복 제거",
+      "source": "한국신용신문",
+      "entity": "신평 참고",
+      "title": "건설과 석화 이익 늘어도 빚 6.2조 급증하며 내년 신용도 적신호 - 한국신용신문",
+      "reason": "동일/유사 제목 기사 클러스터 중복 제거"
+    }
+  ]
 }
