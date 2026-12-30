@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-import hashlib
+import difflib
 import json
 import os
 import re
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -31,38 +32,65 @@ EXCLUDE_KEYWORDS = [
     "팝업스토어", "할인전", "프로모션", "이벤트", "신메뉴", "출시 기념",
     "사전예약", "한정판", "시승기", "수상", "선정", "기부", "봉사",
     "사회공헌", "ESG 대상", "협찬", "임직원 콘서트", "굿즈", "체험단",
+    "세일", "특가", "경품", "오픈런", "콜라보",
 ]
 CREDIT_KEEP_KEYWORDS = [
     "신용등급", "등급전망", "하향", "상향", "회사채", "유상증자", "차환",
     "차입", "사채", "유동성", "CAPEX", "M&A", "자산매각", "유동화",
     "영업이익", "적자", "흑자", "감사의견", "소송", "과징금", "관세", "보조금",
-    "AMPC", "IRA", "부채비율", "지급보증", "우발채무", "PF", "공시",
+    "AMPC", "IRA", "부채비율", "지급보증", "우발채무", "PF", "공시", "IPO", "상장",
 ]
 
 RSS_QUERIES = [
     ("자동차", f"(현대차 OR 기아) (관세 OR 리콜 OR 실적 OR 회사채 OR 투자 OR 소송) {WHEN_TAG}"),
     ("2차전지", f"(LG에너지솔루션 OR SK온) (차환 OR 유상증자 OR 수주 OR 가동률 OR AMPC OR 투자 OR 실적) {WHEN_TAG}"),
     ("롯데그룹", f"(롯데케미칼 OR 롯데지주 OR 롯데물산 OR 롯데캐피탈 OR 롯데렌탈) (자산매각 OR 유동성 OR 회사채 OR 실적 OR 등급) {WHEN_TAG}"),
-    ("유통업", f"(롯데쇼핑 OR 신세계 OR 이마트 OR 현대백화점 OR GS리테일 OR BGF리테일 OR 코리아세븐 OR 롯데하이마트) (실적 OR 부채 OR 적자 OR 폐점 OR 유동화 OR 회사채) {WHEN_TAG}"),
+    ("유통업", f"(롯데쇼핑 OR 신세계 OR 현대백화점) (실적 OR 부채 OR 유동화 OR 회사채 OR 매각 OR 투자) {WHEN_TAG}"),
+    ("유통업", f"(이마트 OR 신세계사이먼 OR 한화갤러리아) (실적 OR 부채 OR 차입 OR 유동성 OR 매각 OR 폐점 OR 회사채) {WHEN_TAG}"),
+    ("유통업", f"(GS리테일 OR BGF리테일 OR 코리아세븐 OR 이마트24) (실적 OR 부채비율 OR 적자 OR 폐점 OR 회사채 OR 유상증자) {WHEN_TAG}"),
+    ("유통업", f"(롯데하이마트 OR 무신사) (실적 OR 적자 OR 부채 OR IPO OR 상장 OR 투자 OR 유동성 OR 회사채) {WHEN_TAG}"),
     ("신평 참고", f"(NICE신용평가 OR 한국신용평가 OR 한국기업평가) (신용등급 OR 전망 OR 리포트) {WHEN_TAG}"),
 ]
 
 TARGET_CORP_NAMES = {
     "현대자동차", "기아", "LG에너지솔루션", "SK온",
-    "롯데지주", "롯데케미칼", "롯데쇼핑", "롯데물산", "롯데하이마트", "롯데렌탈",
-    "신세계", "이마트", "현대백화점", "GS리테일", "BGF리테일", "코리아세븐",
+    "롯데지주", "롯데케미칼", "롯데쇼핑", "롯데물산", "롯데캐피탈", "롯데렌탈",
+    "신세계", "이마트", "현대백화점", "GS리테일", "BGF리테일",
+    "코리아세븐", "이마트24", "롯데하이마트", "신세계사이먼", "한화갤러리아", "무신사",
 }
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
 
-def normalize_title(title: str) -> str:
+def clean_title(title: str) -> str:
     title = re.sub(r"\s*[-|–]\s*[^-|–]+$", "", title)
-    return re.sub(r"[^가-힣a-zA-Z0-9]", "", title).lower()
+    title = re.sub(r"\[[^\]]*\]|\([^)]*\)|\"|'|\u201c|\u201d|\u2018|\u2019|…|\.\.\.", " ", title)
+    return re.sub(r"\s+", " ", title).strip()
 
 
-def title_hash(title: str) -> str:
-    return hashlib.sha1(normalize_title(title).encode("utf-8")).hexdigest()[:12]
+def tokenize(text: str) -> set[str]:
+    cleaned = clean_title(text).lower()
+    tokens = re.findall(r"[가-힣a-z0-9]{2,}", cleaned)
+    stop = {"기자", "뉴스", "단독", "속보", "종합", "오늘", "올해", "내년", "관련", "대비", "전망", "우려", "확대"}
+    return {t for t in tokens if t not in stop}
+
+
+def is_similar_text(t1: str, t2: str, jaccard_th: float = 0.36, seq_th: float = 0.54) -> bool:
+    c1, c2 = clean_title(t1), clean_title(t2)
+    if not c1 or not c2:
+        return False
+    if difflib.SequenceMatcher(None, c1, c2).ratio() >= seq_th:
+        return True
+    s1, s2 = tokenize(c1), tokenize(c2)
+    if not s1 or not s2:
+        return False
+    inter = len(s1 & s2)
+    union = len(s1 | s2)
+    if union > 0 and (inter / union) >= jaccard_th:
+        return True
+    if inter >= 3 and (inter / min(len(s1), len(s2))) >= 0.5:
+        return True
+    return False
 
 
 def parse_rss_datetime(entry: Any) -> datetime | None:
@@ -81,7 +109,7 @@ def fetch_google_news_rss() -> list[dict[str, Any]]:
             resp.raise_for_status()
             feed = feedparser.parse(resp.text)
             print(f"[INFO] RSS '{track}': {len(feed.entries)} entries fetched")
-            for entry in feed.entries[:15]:
+            for entry in feed.entries[:10]:
                 pub_dt = parse_rss_datetime(entry) or NOW_KST
                 if pub_dt < cutoff:
                     continue
@@ -136,21 +164,83 @@ def fetch_dart_disclosures() -> list[dict[str, Any]]:
 
 
 def stage1_filter_and_dedupe(raw_items: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    kept, filtered_logs, seen_hashes = [], [], set()
+    kept: list[dict[str, Any]] = []
+    filtered_logs: list[dict[str, Any]] = []
+
     for idx, item in enumerate(raw_items, start=1):
         title = item["title"]
-        h = title_hash(title)
-        if h in seen_hashes:
-            filtered_logs.append({"id": f"fl-dup-{idx}", "stage": "중복 제거", "source": item["source"], "entity": item["track_hint"], "title": title, "reason": "동일/유사 제목 기사 클러스터 중복 제거"})
-            continue
         hit_exclude = [kw for kw in EXCLUDE_KEYWORDS if kw in title]
         hit_keep = [kw for kw in CREDIT_KEEP_KEYWORDS if kw in title]
         if hit_exclude and not hit_keep:
-            filtered_logs.append({"id": f"fl-rule-{idx}", "stage": "1차 규칙 제외", "source": item["source"], "entity": item["track_hint"], "title": title, "reason": f"제외 키워드 감지: {', '.join(hit_exclude)}"})
+            filtered_logs.append({
+                "id": f"fl-rule-{idx}", "stage": "1차 규칙 제외", "source": item["source"],
+                "entity": item["track_hint"], "title": title,
+                "reason": f"제외 키워드 감지: {', '.join(hit_exclude)}",
+            })
             continue
-        seen_hashes.add(h)
+
+        dup_of = None
+        for existing in kept:
+            if is_similar_text(title, existing["title"]):
+                dup_of = existing["title"]
+                break
+        if dup_of:
+            filtered_logs.append({
+                "id": f"fl-dup-{idx}", "stage": "중복 제거", "source": item["source"],
+                "entity": item["track_hint"], "title": title,
+                "reason": f"유사 기사 중복 제거 (대표: {clean_title(dup_of)[:28]}...)",
+            })
+            continue
+
         kept.append(item)
+
     return kept, filtered_logs
+
+
+def select_balanced_candidates(candidates: list[dict[str, Any]], limit: int = 35) -> list[dict[str, Any]]:
+    buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for c in candidates:
+        buckets[c["track_hint"]].append(c)
+    order = ["DART 공시", "유통업", "롯데그룹", "자동차", "2차전지", "신평 참고"]
+    selected: list[dict[str, Any]] = []
+    while len(selected) < limit:
+        added = False
+        for key in order:
+            if buckets[key]:
+                selected.append(buckets[key].pop(0))
+                added = True
+                if len(selected) >= limit:
+                    break
+        if not added:
+            break
+    return selected
+
+
+def dedupe_final_items(items: list[dict[str, Any]], filtered_logs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    unique: list[dict[str, Any]] = []
+    for idx, item in enumerate(items, start=1):
+        ents = set(item.get("entities") or [])
+        text_a = f"{item.get('headline', '')} {item.get('originalTitle', '')}"
+        is_dup = False
+        for ex in unique:
+            ex_ents = set(ex.get("entities") or [])
+            text_b = f"{ex.get('headline', '')} {ex.get('originalTitle', '')}"
+            same_entity = bool(ents & ex_ents)
+            if is_similar_text(text_a, text_b, jaccard_th=0.30, seq_th=0.48):
+                is_dup = True
+            elif same_entity and item.get("eventType") == ex.get("eventType") and is_similar_text(text_a, text_b, jaccard_th=0.20, seq_th=0.40):
+                is_dup = True
+            if is_dup:
+                filtered_logs.append({
+                    "id": f"fl-merge-{idx}", "stage": "중복 제거", "source": item.get("source", ""),
+                    "entity": (item.get("entities") or [item.get("track", "")])[0],
+                    "title": item.get("originalTitle") or item.get("headline", ""),
+                    "reason": f"동일 사건 중복 통합 (유지: {ex.get('headline', '')[:28]}...)",
+                })
+                break
+        if not is_dup:
+            unique.append(item)
+    return unique
 
 
 def analyze_with_gemini(item: dict[str, Any]) -> dict[str, Any] | None:
@@ -164,7 +254,7 @@ def analyze_with_gemini(item: dict[str, Any]) -> dict[str, Any] | None:
 
 [점수 기준]
 - 5: 등급/전망 변동, 부도/EOD, 대규모 증자·차환, 감사의견 이상, 그룹 전이 이슈
-- 4: 대규모 CAPEX·M&A·자산매각, 관세/보조금 정책 급변, 리콜·소송·제재
+- 4: 대규모 CAPEX·M&A·자산매각, 관세/보조금 정책 급변, 리콜·소송·제재, IPO/지배구조 변동
 - 3: 업종 통계, 실적·매출 동향, 신평사 참고 리포트
 
 [track 허용값]
@@ -184,8 +274,8 @@ def analyze_with_gemini(item: dict[str, Any]) -> dict[str, Any] | None:
   "is_credit_relevant": true,
   "is_promotional": false,
   "score": 4,
-  "track": "롯데그룹",
-  "entities": ["롯데케미칼"],
+  "track": "유통업",
+  "entities": ["이마트"],
   "event_type": "재무·유동성",
   "credit_direction": "부정",
   "headline": "한 줄 핵심 요약 (25~35자)",
@@ -213,10 +303,11 @@ def analyze_with_gemini(item: dict[str, Any]) -> dict[str, Any] | None:
 def main() -> None:
     raw_items = fetch_dart_disclosures() + fetch_google_news_rss()
     candidates, filtered_logs = stage1_filter_and_dedupe(raw_items)
-    print(f"[INFO] Raw={len(raw_items)}, Stage1 kept={len(candidates)}, Stage1 filtered={len(filtered_logs)}")
-    briefing_items: list[dict[str, Any]] = []
+    selected = select_balanced_candidates(candidates, limit=35)
+    print(f"[INFO] Raw={len(raw_items)}, Stage1 kept={len(candidates)}, Selected={len(selected)}, Filtered={len(filtered_logs)}")
 
-    for idx, item in enumerate(candidates[:25], start=1):
+    briefing_items: list[dict[str, Any]] = []
+    for idx, item in enumerate(selected, start=1):
         hours_ago = max(1, int((NOW_KST - item["published_at"]).total_seconds() // 3600))
         pub_label = f"{item['published_at'].strftime('%m/%d %H:%M')} ({hours_ago}시간 전)"
         src_type = "DART 공시" if item["source"] == "DART 전자공시" else ("신평 참고" if item["track_hint"] == "신평 참고" else "기사")
@@ -264,6 +355,8 @@ def main() -> None:
         })
 
     briefing_items.sort(key=lambda x: (-x["score"], 0 if x.get("groupSpilloverNote") else 1, x["hoursAgo"]))
+    briefing_items = dedupe_final_items(briefing_items, filtered_logs)
+
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps({
         "generatedAt": NOW_KST.strftime("%Y.%m.%d (%a) %H:%M KST"),
